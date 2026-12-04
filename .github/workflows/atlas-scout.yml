@@ -42,18 +42,25 @@ jobs:
       - name: Test atlas
         run: python3 -m unittest discover -s tools/atlas -p "test_*.py"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: preview
         with:
           name: pcp-visual-atlas-${{ github.run_number }}
           path: out/pcp-atlas/
           if-no-files-found: error
           retention-days: 30
+      - name: Report Atlas preview ready
+        env:
+          ARTIFACT_URL: ${{ steps.preview.outputs.artifact-url }}
+        run: |
+          printf '### Atlas preview ready\n\n[Download the preview ZIP](%s).\n' "$ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"
       - name: Open draft discovery PR, never publish
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain -- library/atlas/discoveries.json)" ]; then
-            echo "No new sources. The gallery is still available as an artifact."
+            echo "### Discovery handoff" >> "$GITHUB_STEP_SUMMARY"
+            echo "No new sources; no draft pull request needed." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name "pcp-atlas-bot"
@@ -62,5 +69,11 @@ jobs:
           git add library/atlas/discoveries.json
           git commit -m "atlas: new discovery metadata $GITHUB_RUN_ID"
           git push origin HEAD
-          gh pr create --draft --base main --title "Atlas research batch $GITHUB_RUN_ID" \
-            --body "Automated source metadata and design links. Review licensing and source provenance before reuse. No third-party code executes, no new public assets, and the live site is untouched. Download the Actions artifact for the visual gallery and seeded cutup experiments."
+          if pr_url=$(gh pr create --draft --base main --title "Atlas research batch $GITHUB_RUN_ID" \
+            --body "Automated source metadata and design links. Review licensing and source provenance before reuse. No third-party code executes, no new public assets, and the live site is untouched. Download the Actions artifact for the visual gallery and seeded cutup experiments."); then
+            printf '### Discovery handoff\n\n[Draft pull request](%s) opened.\n' "$pr_url" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=Atlas draft PR not opened::Preview is ready; see the run summary for the discovery branch."
+            branch_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...atlas/discovery-$GITHUB_RUN_ID"
+            printf '### Discovery handoff\n\nDraft pull request not opened. Review the [discovery branch](%s). See the draft step log for the reason.\n' "$branch_url" >> "$GITHUB_STEP_SUMMARY"
+          fi
