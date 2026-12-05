@@ -9,6 +9,7 @@ What goes where:
   site/cutup/     -> /cutup/      the cutup maker: cutup.js (engine), app.js (page), cutup.css; data.js generated here
                                   used ONLY by /lab/cutup/; NOT the homepage
   library cutouts -> /assets/cutouts/<id>.webp   every kept cutout in library/cutouts/manifest.json
+  front_palette.py -> /front-palette.js           the front door's curated owner cutouts (roles from Fable's prototype)
   content/*.json  -> /poems/ /essays/ /food-bank/  plain reading pages, generated here
 
 Authored writing is printed exactly as stored in content/ (AGENTS.md law 1): text is HTML-escaped,
@@ -22,6 +23,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import front_palette  # noqa: E402  (the front door's curated cutouts, written into site/public)
 
 SITE = Path(__file__).resolve().parents[1]
 REPO = SITE.parent
@@ -198,6 +202,7 @@ def main():
     shutil.copytree(SITE / "cutup", PUB / "cutup")
     print("poems %d, essays %d, food bank %d, cutouts %d" % (poems(), essays(), food_bank(), cutouts()))
     print("brain candy bench: %d pieces of writing" % bench_writing())
+    print("front door palette: %d cutouts" % front_palette.write(REPO, PUB))
     print("built", sum(1 for p in PUB.rglob("*") if p.is_file()), "files into", PUB)
 
 
