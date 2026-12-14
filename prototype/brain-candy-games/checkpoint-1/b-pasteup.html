@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B · Paste-up — S.O.F.T. (checkpoint 1)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;color:#141210;font:600 16px/1.35 Archivo,sans-serif;background:#ebe4d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{display:flex;align-items:baseline;gap:16px;padding:14px 22px;border-bottom:3px solid #141210}
+.top h1{font:34px Anton;letter-spacing:.01em}
+.top .goal{font:400 20px 'IM Fell English';font-style:italic}
+.top .count{margin-left:auto;font:700 13px 'Space Mono';text-transform:uppercase}
+.top .count b{font:26px Anton;color:#c41230}
+.sheet{display:grid;grid-template-columns:220px 1fr 300px;gap:28px;padding:26px 22px;min-height:calc(100vh - 66px)}
+.stack{display:flex;flex-direction:column-reverse;gap:6px}
+.slip{background:#fbf8f1;padding:7px 10px;font:400 15px 'Special Elite';border:1px solid #0002;box-shadow:2px 3px 0 #0002;clip-path:polygon(0 4%,3% 0,40% 6%,70% 0,100% 5%,98% 96%,60% 100%,30% 94%,0 100%)}
+.slip.past{text-decoration:line-through;text-decoration-color:#c41230;text-decoration-thickness:2px;opacity:.75}
+.slip.here{background:#ffb3cb;font-weight:700;transform:rotate(-1.5deg) translateX(8px)}
+.slip.future{opacity:.25;filter:blur(1.5px)}
+.slip:nth-child(odd){transform:rotate(1deg)}
+.center{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.face{position:relative;width:min(340px,70vw);aspect-ratio:537/720}
+.face img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.15)}
+.tape{position:absolute;left:-8%;width:116%;height:13%;background:rgba(244,232,190,.93);box-shadow:0 2px 3px #0003;transform-origin:center;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1);display:flex;align-items:center;justify-content:center;font:400 14px 'Special Elite';color:#5a4f3a;letter-spacing:.06em}
+.tape.on{opacity:1}
+.ransom{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:640px}
+.ransom span{display:inline-block;padding:2px 6px;font-size:clamp(30px,5vw,54px);line-height:1;box-shadow:2px 2px 0 #0003}
+.ransom .sp{width:18px;box-shadow:none}
+.ctrl{display:flex;gap:12px}
+.ctrl button{font:22px Anton;letter-spacing:.03em;padding:12px 22px;border:3px solid #141210;background:#fbf8f1;cursor:pointer;box-shadow:4px 4px 0 #141210;text-transform:uppercase}
+.ctrl button.up{background:#141210;color:#ffb3cb}
+.ctrl button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #141210}
+.ctrl button:focus-visible{outline:4px solid #c41230;outline-offset:3px}
+.notes{display:flex;flex-direction:column;gap:16px;align-self:start}
+.note{background:#fbf8f1;padding:14px;border:1px solid #0002;box-shadow:3px 4px 0 #0002;transform:rotate(1.2deg);font:400 15px/1.4 'Special Elite'}
+.note h3{font:700 11px 'Space Mono';text-transform:uppercase;letter-spacing:.1em;color:#c41230;margin-bottom:6px}
+.note.poem{transform:rotate(-1deg);font:400 19px/1.35 'IM Fell English';font-style:italic}
+.cutword{width:150px;transform:rotate(-4deg);mix-blend-mode:multiply}
+.tag{position:fixed;bottom:10px;right:12px;font:700 11px 'Space Mono';color:#0007}
+@media (max-width:760px){
+ .top{flex-wrap:wrap;gap:4px 12px;padding:12px 14px}.top h1{font-size:28px}.top .goal{font-size:17px;width:100%;order:3}
+ .sheet{grid-template-columns:1fr;gap:16px;padding:14px}
+ .stack{order:2;flex-direction:row-reverse;flex-wrap:wrap;justify-content:flex-end}
+ .slip{font-size:12px;padding:4px 7px}
+ .face{width:min(230px,60vw)}
+ .notes{order:3}
+ .ctrl{position:sticky;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><h1>S.O.F.T.</h1><span class="goal">Ride a hard word up until nobody has to look at it.</span><span class="count">Floor <b id="fl">4</b> / 6</span></header>
+<main class="sheet">
+ <ol class="stack" id="stack" aria-label="Floors"></ol>
+ <section class="center">
+  <div class="face" id="face"><img src="cut/own-lz-254-05.webp" alt="Cutout of a face, eyes blurred (owner's collage library)"></div>
+  <div class="ransom" id="ransom" aria-live="polite"></div>
+  <div class="ctrl"><button onclick="ride(-1)" aria-label="Down a floor">▼ Plainer</button><button class="up" onclick="ride(1)" aria-label="Up a floor">Softer ▲</button></div>
+ </section>
+ <aside class="notes">
+  <div class="note"><h3>What this floor did</h3><span id="rule">Go Latin.</span></div>
+  <div class="note poem" id="poem">Each strip of tape is one rule. By the penthouse the face is gone, and the word still means the same thing.</div>
+  <img class="cutword" src="cut/own-lz-024-02.webp" alt="Cut lettering: DON'T">
+ </aside>
+</main>
+<span class="tag">Direction B · Paste-up · checkpoint 1</span>
+<script src="soft.js"></script>
+<script>
+const FONTS=["Anton","'IM Fell English'","'Special Elite'","'Space Mono'","Archivo"],
+ PAPER=["#fbf8f1","#141210","#ffb3cb","#e8d9a8","#c41230","#d9d2c4"],
+ TAPES=[[30,-3],[16,2],[44,-1],[58,3],[72,-2]];
+const face=document.getElementById('face');
+TAPES.forEach(([top,rot],i)=>{const t=document.createElement('div');t.className='tape';t.style.top=top+'%';t.style.transform=`rotate(${rot}deg)`;t.textContent=Object.values(RULES)[0]&&'';face.appendChild(t)});
+let rs=7;const r=()=>(rs=(rs*9301+49297)%233280)/233280;
+function render(f){
+ const c=CHAIN[f];
+ document.getElementById('fl').textContent=f+1;
+ const st=document.getElementById('stack');st.innerHTML='';
+ CHAIN.forEach((x,i)=>{const li=document.createElement('li');li.className='slip '+(i<f?'past':i===f?'here':'future');li.textContent=x.t;st.appendChild(li)});
+ face.querySelectorAll('.tape').forEach((t,i)=>{t.classList.toggle('on',i<f);t.textContent=i<f?RULES[CHAIN[i+1].r].replace('.','').toUpperCase():''});
+ const R=document.getElementById('ransom');R.innerHTML='';rs=f*31+7;
+ [...c.t].forEach(ch=>{const s=document.createElement('span');if(ch===' '){s.className='sp';R.appendChild(s);return}
+  const bg=PAPER[Math.floor(r()*PAPER.length)];s.textContent=ch;s.style.fontFamily=FONTS[Math.floor(r()*FONTS.length)];
+  s.style.background=bg;s.style.color=(bg==='#141210'||bg==='#c41230')?'#fbf8f1':'#141210';s.style.transform=`rotate(${(r()-.5)*10}deg)`;
+  if(c.t.length>14)s.style.fontSize='clamp(20px,3vw,32px)';R.appendChild(s)});
+ R.setAttribute('aria-label',c.t);
+ document.getElementById('rule').textContent=c.r?RULES[c.r]+' One more strip of tape.':'Ground floor. The plain word, and a face you can see.';
+}
+</script></body></html>
