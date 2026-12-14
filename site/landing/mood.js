@@ -56,22 +56,30 @@ function freshSeed(){const bytes=new Uint32Array(2);crypto.getRandomValues(bytes
 function rng(key){return window.PCP.prng.makeRng(key)}
 function asWorld(){document.body.classList.add("show-world");document.body.classList.remove("show-questions")}
 function asQuestions(){document.body.classList.remove("show-world");document.body.classList.add("show-questions")}
+function showNextQuestion(){renderQ();app.querySelector(".question-copy h2").focus()}
 function renderQ(){
  cancelLoading();detachLivingArt();asQuestions();step=Math.min(3,Math.max(0,step));const q=questions[step];
- const intro=step===0?["TELL US","WHAT'S","<em>brewing.</em>"]:step===1?["FOLLOW","YOUR","<em>curiosity.</em>"]:step===2?["MAKE","A LITTLE","<em>trouble.</em>"]:["TURN","UP THE","<em>pressure.</em>"];
- app.innerHTML='<section class="intake" aria-label="The entrance questionnaire">'+
- '<aside class="intro-panel"><div class="eyebrow">An experiment in perception / No. 001</div><h1 class="intro-headline">'+intro.join("<br>")+'</h1>'+
- '<div class="intro-bottom"><p>You bring the feeling. The machine builds the world around it.</p>'+
- '<div class="micro">Four small decisions. No correct answers.<br>No personality diagnosis, no account, no surveillance.</div></div></aside>'+
+ const poster=[
+  ["INNER","WEATHER.","Field notes for an unruly interior"],
+  ["WHICH","DOOR?","Follow the thing that pulls you"],
+  ["MAKE A","LITTLE TROUBLE.","No resolution required"],
+  ["TURN UP","THE PRESSURE.","Volume is not a personality"]
+ ][step];
+ app.innerHTML='<section class="intake ink-intake" data-intake-step="'+step+'" aria-label="The entrance questionnaire">'+
+ '<div class="intro-panel"><div class="ink-grid" aria-hidden="true"></div>'+
+ '<div class="ink-print" aria-hidden="true"><img src="/entrance/redon-eye.webp" width="710" height="850" alt=""><span></span></div>'+
+ '<div class="eyebrow ink-kicker">Pressure Cooker Poetry / '+esc(q.n)+'</div>'+
+ '<h1 class="intro-headline">'+poster[0]+'<br><em>'+poster[1]+'</em></h1>'+
+ '<div class="intro-bottom"><p class="ink-stamp">'+esc(poster[2])+'</p></div></div>'+
  '<section class="question-panel"><div class="q-progress"><span>Intake / '+String(step+1).padStart(2,"0")+' of 04</span><div class="progress-rail" aria-hidden="true">'+questions.map((_,i)=>'<i class="'+(i<=step?"done":"")+'"></i>').join("")+'</div></div>'+
- '<div class="question-copy" aria-live="polite"><div class="q-number">'+esc(q.n)+'</div><h2>'+esc(q.title)+'</h2><p>'+esc(q.hint)+'</p></div>'+
- '<div class="answer-grid" role="group" aria-label="'+esc(q.title)+'">'+q.answers.map((a,i)=>'<button type="button" class="answer" data-answer="'+i+'"><span class="answer-n">OPTION / '+String(i+1).padStart(2,"0")+'</span><strong>'+esc(a.name)+'</strong><small>'+esc(a.note)+'</small></button>').join("")+'</div>'+
+ '<div class="question-copy" aria-live="polite"><div class="q-number">'+esc(q.n)+'</div><h2 tabindex="-1">'+esc(q.title)+'</h2><p>'+esc(q.hint)+'</p></div>'+
+ '<div class="answer-grid" role="group" aria-label="'+esc(q.title)+'">'+q.answers.map((a,i)=>'<button type="button" class="answer" data-answer="'+i+'"><span class="answer-n">'+String(i+1).padStart(2,"0")+'</span><strong>'+esc(a.name)+'</strong><small>'+esc(a.note)+'</small></button>').join("")+'</div>'+
  '<div class="q-bottom"><button type="button" id="go-back" class="q-back" '+(step===0?"disabled":"")+'>← '+(step===0?"Just arrived":"Previous question")+'</button><span>Nothing you choose is a diagnosis.</span></div>'+
  '</section></section>';
  app.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>select(+b.dataset.answer)));
- $("go-back").addEventListener("click",()=>{if(step){step--;picks=picks.slice(0,step);renderQ()}});
+ $("go-back").addEventListener("click",()=>{if(step){step--;picks=picks.slice(0,step);showNextQuestion()}});
 }
-function select(index){picks[step]=index;picks.length=step+1;if(step<3){step++;renderQ()}else{seed=freshSeed();revision=0;renderLoading()}}
+function select(index){picks[step]=index;picks.length=step+1;if(step<3){step++;showNextQuestion()}else{seed=freshSeed();revision=0;renderLoading()}}
 function renderLoading(){
  detachLivingArt();asQuestions();
  app.innerHTML='<section class="pressure-transition" role="status" aria-live="polite"><div class="pressure-wheel" aria-hidden="true"><span></span><span></span><span></span></div><p class="pressure-kicker">Pressure Cooker Poetry / Mixing the variables</p><h1>THE WORLD<br>IS <em>BREWING.</em></h1><p>Something drawn from what you brought in.</p></section>';

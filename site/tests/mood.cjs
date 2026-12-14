@@ -11,10 +11,25 @@ const fails=[];const check=(ok,msg)=>{if(!ok)fails.push(msg)};
   p.on('pageerror',e=>errors.push(e.message));
   p.on('response',r=>{if(r.url().startsWith(BASE)&&r.status()>=400)missing.push(r.status()+' '+r.url())});
   await p.goto(BASE+'/');await p.waitForSelector('.answer');
+  await p.waitForFunction(()=>document.querySelector('.ink-print img')?.naturalWidth>0);
+  check(await p.locator('.ink-intake[data-intake-step="0"]').count()===1,width+': Ink Under Pressure is the fixed default');
+  check(await p.locator('.world').count()===0 && !p.url().includes('#world='),width+': nothing is generated on arrival');
+  check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+': entrance has no horizontal overflow');
   check((await p.locator('.answer').count())===6,width+': six meaningful answers appear');
   check((await p.locator('.question-copy h2').textContent()).includes('weather'),width+': questions are the entrance');
-  for(let i=0;i<4;i++){await p.locator('.answer').nth(i===2?1:0).click()}
-  check(await p.locator('.pressure-transition').count()===1,width+': transition follows final answer');
+  if(width!==320)await p.screenshot({path:'shots/ink-intake-'+width+'.png',fullPage:true});
+  await p.evaluate(()=>{
+    window.intakeTransitionSeen=false;
+    new MutationObserver(records=>{
+      if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&n.matches('.pressure-transition'))))window.intakeTransitionSeen=true;
+    }).observe(document.querySelector('#app'),{childList:true});
+  });
+  for(let i=0;i<4;i++){
+   check(await p.locator('.ink-intake[data-intake-step="'+i+'"]').count()===1,width+': questionnaire step '+(i+1));
+   check(await p.locator('.world').count()===0,width+': no world before answer '+(i+1));
+   await p.locator('.answer').nth(i===2?1:0).click();
+  }
+  check(await p.evaluate(()=>window.intakeTransitionSeen),width+': transition follows final answer');
   await p.waitForSelector('.world-title');
   const catalog = await p.evaluate(() => PCP.cutupData.assets.map(a => a.src));
   const displayed = await p.locator('.stage-art').evaluateAll(nodes => nodes.map(n => n.getAttribute('src')));
