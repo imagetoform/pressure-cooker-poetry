@@ -27,7 +27,7 @@ Collect pictures while you browse, cut them out in batches, split sheets into si
 
 ## Size matters
 
-Site thumbnails are often 236 to 400 pixels wide. Open the picture itself before copying. Anything under 700 pixels is marked *small*.
+Site thumbnails are often 236 to 400 pixels wide. Open the picture itself before copying. The program warns you when a copy is under 700 pixels, and marks cutouts under 400 as *small*. Inked art still traces well from small pictures; photos do not.
 
 ## Run or build from source
 

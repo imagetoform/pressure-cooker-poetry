@@ -23,7 +23,7 @@ import sources
 import vector
 
 NAME = "Cutout Batcher"
-SMALL = 700             # a longest side under this gets a "small" flag: it won't print or enlarge well
+SMALL = 700             # copying a picture under this many pixels gets a warning
 HOWS = [("Decide for me", "auto"), ("Find the subject (photos, paintings)", "subject"), ("Remove flat paper (ink, lettering, flash sheets)", "paper"),
         ("Keep the whole picture", "whole")]
 SPLITS = [("Separate pieces", .012), ("Separate pieces, packed close", .004), ("One piece", 0)]
@@ -44,7 +44,10 @@ QPushButton#catch { font-weight: 700; padding: 11px; text-align: left; }
 QPushButton#catch:checked { background: #ffd23a; color: #17170f; border-color: #ffd23a; }
 QPushButton#mat:checked { background: #ece9e2; color: #17170f; }
 QComboBox QAbstractItemView { background: #45463f; selection-background-color: #ffd23a; selection-color: #17170f; }
-QListWidget { border: 2px solid transparent; }
+QListWidget { background: #262724; border: 2px solid transparent; }
+QScrollBar:vertical { background: #262724; width: 12px; }
+QScrollBar::handle:vertical { background: #5d5e55; border-radius: 4px; min-height: 40px; }
+QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page { background: none; height: 0; }
 QListWidget::item { border-radius: 3px; padding: 4px; }
 QListWidget::item:selected { background: #ffd23a; color: #17170f; }
 QToolTip { background: #17170f; color: #ece9e2; border: 0; padding: 5px; }
@@ -195,10 +198,10 @@ class Window(QtWidgets.QMainWindow):
     job_done = Signal(object, object, object)
     more = Signal(object, object)               # a picture arriving from a worker: (bytes, details)
 
-    def __init__(self, home=None):
+    def __init__(self, home=None, settings=None):
         super().__init__()
         self.home = Path(home or documents() / "PCP Library" / "cutouts")
-        self.set = QtCore.QSettings("PressureCookerPoetry", "CutoutBatcher")
+        self.set = settings or QtCore.QSettings("PressureCookerPoetry", "CutoutBatcher")
         self.setWindowTitle(NAME)
         self.resize(1320, 820)
         self.setAcceptDrops(True)
@@ -648,14 +651,16 @@ class Window(QtWidgets.QMainWindow):
         if not im.isNull():
             q.drawImage((150 - im.width()) // 2, (150 - im.height()) // 2, im)
         q.end()
-        it.setIcon(QtGui.QIcon(tile))
+        icon = QtGui.QIcon(tile)
+        icon.addPixmap(tile, QtGui.QIcon.Selected)      # or Qt tints the picked one blue
+        it.setIcon(icon)
         if p is None:
             t = {None: "Waiting to be cut", "failed": "Couldn't cut this"}.get(rec["cut"], "Nothing found to cut")
         elif not p["keep"]:
             t = "Tossed"
         else:
             v = {"clean": "vector", "poster": "vector, poster look", "failed": "no vector"}.get(p["fit"], "") if p["svg"] or p["fit"] == "failed" else "no vector" if p["fit"] else ""
-            t = "%d × %d%s\n%s" % (*p["size"], ", small" if max(rec["size"]) < SMALL else "", v)
+            t = "%d × %d%s\n%s" % (*p["size"], ", small" if max(p["size"]) < 400 else "", v)
         it.setText(t)
 
     def refresh(self, rec, piece):

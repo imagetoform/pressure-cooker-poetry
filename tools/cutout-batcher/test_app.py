@@ -90,7 +90,7 @@ class Core(unittest.TestCase):
 
 class Win(unittest.TestCase):
     def setUp(self):
-        self.t = tempfile.TemporaryDirectory(); self.w = app.Window(self.t.name)
+        self.t = tempfile.TemporaryDirectory(); self.w = app.Window(self.t.name, QtCore.QSettings(self.t.name + "/s.ini", QtCore.QSettings.IniFormat))
         for c in (self.w.how, self.w.split, self.w.vec): c.setCurrentIndex(0)
         self.w.show(); self.pics = self.w.batch.d["images"]
 

@@ -45,7 +45,7 @@ jobs:
           if ($p.ExitCode -ne 0 -or -not (Test-Path "$env:RUNNER_TEMP/window.png")) { exit 1 }
       - name: Try a public Are.na channel (information only)
         continue-on-error: true
-        run: python -c "import sources; x=next(sources.arena('https://www.are.na/are-na-team/are-na-influences')); print(sorted(x)); print(len(sources.image_at(x['image_url'])),'bytes')"
+        run: python -c "import sources; x=next(sources.arena('https://www.are.na/viktor-bezic/collage-1516301960')); print(sorted(x)); print(len(sources.image_at(x['image_url'])),'bytes')"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: CutoutBatcher-Windows
