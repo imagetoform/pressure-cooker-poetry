@@ -77,6 +77,16 @@ function pages(dir, rel = '/') {
   check(/netlify-honeypot="bot-field"/.test(contact) && /name="bot-field"/.test(contact), 'contact form has a honeypot');
   check(/<textarea[^>]*name="message"[^>]*required/.test(contact), 'contact message is required');
   check(/action="\/contact\/sent\/"/.test(contact) && fs.existsSync(path.join(PUB, 'contact/sent/index.html')), 'contact form lands on /contact/sent/');
+  // Search engines and link previews: a sitemap of real pages, a feed, and essays that name themselves.
+  const map = [...fs.readFileSync(path.join(PUB, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/pressurecookerpoetry\.com([^<]*)<\/loc>/g)].map(m => m[1]);
+  check(map.length > 0 && map.every(u => urls.includes(u)), 'every sitemap entry is a built page');
+  check(!map.some(u => /^\/(lab|the-eye)\//.test(u)), 'the hidden eye and the labs are not in the sitemap');
+  const feed = fs.readFileSync(path.join(PUB, 'essays/feed.xml'), 'utf8');
+  for (const e of essays) {
+    const own = 'https://pressurecookerpoetry.com/essays/' + e.id + '/', h = fs.readFileSync(path.join(PUB, 'essays', e.id, 'index.html'), 'utf8');
+    check(map.includes('/essays/' + e.id + '/') && feed.includes(own), 'essay ' + e.id + ' is in the sitemap and the feed');
+    check(h.includes('<link rel="canonical" href="' + own + '">') && h.includes('property="og:title"') && h.includes('property="og:description"'), 'essay ' + e.id + ' has a link preview');
+  }
   if (fails.length) { console.log('FAIL:\n - ' + fails.join('\n - ')); process.exit(1); }
   console.log('PASS: site - ' + urls.length + ' pages at 320px and desktop (no errors, no missing files, no sideways scroll); ' +
     poems.length + ' poems, ' + lines + ' lines verbatim; ' + essays.length + ' essays with sources; Kitchen gone and redirected.');
