@@ -31,11 +31,26 @@ CONTENT = REPO / "content"
 NAV = [("/", "New Edition"), ("/poems/", "Poems"), ("/essays/", "Essays"), ("/learning/", "Learning"), ("/about/", "About")]
 
 
+ORIGIN = "https://pressurecookerpoetry.com"
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
 
-def page(title, body, here, desc=""):
+def page(title, body, here, desc="", url="", kind="website", author=""):
+    """One reading page. `url` is its own path; with it the page names itself to search engines and link previews."""
+    head = '<meta name="description" content="%s">' % esc(desc) if desc else ""
+    if url:
+        tags = [("og:site_name", "Pressure Cooker Poetry"), ("og:type", kind), ("og:title", title), ("og:url", ORIGIN + url)]
+        if desc:
+            tags.append(("og:description", desc))
+        head += '<link rel="canonical" href="%s">' % esc(ORIGIN + url)
+        head += "".join('<meta property="%s" content="%s">' % (k, esc(v)) for k, v in tags)
+        head += '<meta name="twitter:card" content="summary">'
+        if author:
+            head += '<meta name="author" content="%s">' % esc(author)
+        head += '<link rel="alternate" type="application/rss+xml" title="Essays" href="/essays/feed.xml">'
     nav = "".join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == here else "", t) for u, t in NAV)
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -44,7 +59,7 @@ def page(title, body, here, desc=""):
             '<body><header class="top"><a class="brand" href="/">Pressure Cooker Poetry</a>'
             '<nav aria-label="Main">%s</nav></header>\n<main id="main">\n%s\n</main>\n'
             '<footer class="foot">Free to read. No accounts, no tracking.</footer></body></html>\n'
-            % (esc(title), '<meta name="description" content="%s">' % esc(desc) if desc else "", nav, body))
+            % (esc(title), head, nav, body))
 
 
 def write(rel, text):
@@ -64,7 +79,7 @@ def poems():
         meta = " · ".join(esc(x) for x in [p.get("author"), p.get("book"), p.get("move")] if x)
         body = ('<article class="reading poem">\n<p class="kicker"><a href="/poems/">Poems</a></p>\n<h1>%s</h1>\n'
                 '<p class="meta">%s</p>\n<div class="poem-body">\n%s\n</div>\n</article>' % (esc(p["title"]), meta, stanzas))
-        write("poems/%s/index.html" % p["id"], page(p["title"], body, "/poems/"))
+        write("poems/%s/index.html" % p["id"], page(p["title"], body, "/poems/", url="/poems/%s/" % p["id"], kind="article", author=p.get("author", "")))
     out = ['<h1>Poems</h1>', '<p class="lede">%d poems. Every word as written.</p>' % len(items)]
     for book in books:
         out.append('<section class="shelf"><h2>%s</h2><ol class="list">' % esc(book))
@@ -72,7 +87,7 @@ def poems():
             first = (p["stanzas"][0][0] if p["stanzas"] and p["stanzas"][0] else "")
             out.append('<li><a href="/poems/%s/">%s</a><span class="first">%s</span></li>' % (p["id"], esc(p["title"]), esc(first)))
         out.append("</ol></section>")
-    write("poems/index.html", page("Poems", "\n".join(out), "/poems/"))
+    write("poems/index.html", page("Poems", "\n".join(out), "/poems/", url="/poems/"))
     return len(items)
 
 
@@ -107,9 +122,15 @@ def essays():
                 '<p class="dek">%s</p>\n<p class="meta">%s · %s</p>\n%s\n'
                 '<section class="receipts"><h2>Sources</h2><ol>%s</ol></section>\n</article>'
                 % (esc(e["title"]), esc(e.get("dek", "")), esc(e.get("author", "")), esc(e.get("date", "")), essay_body(e["body"]), rec))
-        write("essays/%s/index.html" % e["id"], page(e["title"], body, "/essays/", e.get("dek", "")))
+        write("essays/%s/index.html" % e["id"], page(e["title"], body, "/essays/", e.get("dek", ""), url="/essays/%s/" % e["id"], kind="article", author=e.get("author", "")))
         rows.append('<li><a href="/essays/%s/">%s</a><span class="first">%s</span></li>' % (e["id"], esc(e["title"]), esc(e.get("dek", ""))))
-    write("essays/index.html", page("Essays", '<h1>Essays</h1>\n<p class="lede">Arguments with their sources printed underneath.</p>\n<ol class="list">%s</ol>' % "".join(rows), "/essays/"))
+    write("essays/index.html", page("Essays", '<h1>Essays</h1>\n<p class="lede">Arguments with their sources printed underneath.</p>\n<ol class="list">%s</ol>' % "".join(rows), "/essays/",
+          "Arguments with their sources printed underneath.", url="/essays/"))
+    feed = "".join("<item><title>%s</title><link>%s</link><guid>%s</guid><description>%s</description></item>\n"
+                   % (esc(e["title"]), ORIGIN + "/essays/%s/" % e["id"], ORIGIN + "/essays/%s/" % e["id"], esc(e.get("dek", "")))
+                   for e in items)
+    write("essays/feed.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Pressure Cooker Poetry: Essays</title>'
+          "<link>%s/essays/</link><description>Arguments with their sources printed underneath.</description>\n%s</channel></rss>\n" % (ORIGIN, feed))
     return len(items)
 
 
@@ -188,6 +209,23 @@ def bench_writing():
     return len(out)
 
 
+# ---------- search engines ----------
+def sitemap():
+    """/sitemap.xml and /robots.txt: every real page. Labs, the thank-you page, the hidden eye and forwarding pages stay out."""
+    urls = []
+    for p in sorted(PUB.rglob("index.html")):
+        rel = "/" + p.relative_to(PUB).as_posix()[:-len("index.html")]
+        if rel.startswith(("/lab/", "/alive/", "/cutup/", "/the-eye/", "/contact/sent/")):
+            continue
+        if 'http-equiv="refresh"' in p.read_text(encoding="utf-8"):
+            continue
+        urls.append(rel)
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n'
+          % "".join("<url><loc>%s</loc></url>\n" % esc(ORIGIN + u) for u in urls))
+    write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % ORIGIN)
+    return len(urls)
+
+
 def main():
     # D-42: an old front door must not be publishable even outside GitHub Actions.
     subprocess.run([sys.executable, str(SITE / "tests/architecture_contract.py")], check=True)
@@ -197,6 +235,7 @@ def main():
     shutil.copytree(SITE / "alive", PUB / "alive")
     shutil.copytree(SITE / "cutup", PUB / "cutup")
     print("poems %d, essays %d, food bank %d, cutouts %d" % (poems(), essays(), food_bank(), cutouts()))
+    print("sitemap: %d pages" % sitemap())
     print("brain candy bench: %d pieces of writing" % bench_writing())
     print("built", sum(1 for p in PUB.rglob("*") if p.is_file()), "files into", PUB)
 
