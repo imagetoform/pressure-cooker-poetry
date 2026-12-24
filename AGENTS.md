@@ -1,9 +1,19 @@
-# PRESSURE COOKER POETRY — AGENT ENTRYPOINT (D-42)
-**READ docs/CANON.md first. D-42 is the ONLY active product architecture.**
-Everything in docs/history/, old branches, old PRs, and dated chat specs is NOT a build brief. Never resurrect the Kitchen, the cutup maker as homepage, palette-stand-in visual picker, poem-first cover, old layouts or generic placeholders. Do not treat old 'LOCKED' rows in archived documents as active decisions.
-The only entry on / is: questionnaire -> animated transition -> seeded, fully art-directed responsive home -> live reactive art with a hidden-eye link. Core doors: Brain Candies, My Two Cents, Contact, Mission Statement, Learning Curve.
-One production pipeline: current main -> the existing Netlify project -> verify pressurecookerpoetry.com. User wants direct production evolution, NOT long-running preview forks. Never claim source changed = live.
-Any source-first visual change must use actual catalogued Cosmos/Pinterest/Are.na/image references, or indicate which references are still unimported. Do not fabricate licenses, provenance or artwork.
-Safety invariants: no tracking/account wall, opt-in microphone stays local, reduced motion, keyboard/touch, authored poems verbatim, reproducible seed, 320px support.
-The build-time site/tests/architecture_contract.py check is a production stop gate. If it fails, fix forward according to docs/CANON.md. Never disable it.
-Keep historical documents for traceability, never for design recovery.
+# PRESSURE COOKER POETRY — AGENT ENTRYPOINT
+
+**Read docs/CANON.md first. It is the active product architecture.**
+
+The owner explicitly reopened the former D-42 questionnaire-first architecture on 2026-12-24. The active product is a content-first independent literary publication with a Gutter Professor voice.
+
+- Homepage: stable editorial publication page. No questionnaire, intake, loading interstitial, seeded homepage, personalization or forced onboarding.
+- Mission statement is immutable: "Language Builds Worlds. Poetry Rebuilds Them."
+- Writing is the priority. Put authored work and real reading links near the front door.
+- Preserve content/poems.json and content/essays.json verbatim, including every poem line, essay body, source, citation and credit.
+- Preserve existing routes and working tools: /my-two-cents/, /poems/, /essays/, /brain-candy/, /learning/, /about/, /contact/, /lab/cutup/ and /the-eye/.
+- Use the restrained independent-press / punk-zine visual direction. Readability wins over novelty.
+- Do not invent asset provenance, delete useful assets, add account walls or visitor tracking, or claim unimported sources are available.
+- Work from current main on a dedicated branch. Never force-push or restore an archived branch.
+- Update docs/CANON.md and the regression checks together when architecture changes.
+- Run the build and browser tests. Verify mobile and desktop, real routes, content integrity and the contact form.
+- Never claim a commit or PR is live. Verify the actual public URL after deployment.
+
+Historical documents and retired questionnaire code are provenance only, not production instructions.

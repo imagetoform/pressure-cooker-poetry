@@ -1,50 +1,44 @@
 # PRESSURE COOKER POETRY — CANONICAL ARCHITECTURE
-## D-42 · HARD RESET · 2026-11-19
+## D-42 REOPENED · CONTENT-FIRST PUBLICATION · 2026-12-24
 
-> THIS DOCUMENT IS THE ONLY ACTIVE PRODUCT ARCHITECTURE. Its authority supersedes D-01 through D-41 wherever they conflict, and ALL past chat handoffs, release plans, agents, archived design variants, preview branches and screenshots. Those materials are historical evidence only. A user instruction explicitly reopening this decision is required to change it. No agent may use archived designs as production source.
+> OWNER AUTHORIZATION: D-42 is explicitly reopened. The questionnaire-driven, seed-generated homepage is retired. This document replaces the prior D-42 visitor architecture. The previous canon is preserved at docs/history/CANON-D42-questionnaire-retired-2026-11-19.md for provenance only.
 
-### The only visitor journey (must occur in this order)
-1. On a fresh visit to / the FIRST visible application screen is a short, engaging, non-diagnostic, mood/affinity questionnaire. It must not show a generated homepage, the Kitchen, a cutup maker, writing, or a pre-selected editorial result.
-2. Question answers map to emotional tags, tensions and weighted aesthetic-family affinities. The questions are a creative interaction, not a medical or psychological diagnosis. No identity profile or server-side tracking.
-3. Only AFTER the final answer, present a visible, brief, animated PRESSURIZATION interstitial; honor reduced-motion.
-4. Generate and reveal one COMPLETE, polished, responsive, user-conditioned, seeded homepage. It is an editorial world, not a poem page, a blank canvas, or a single cutup card.
-5. The visitor explores consistent destinations through a unique seed-specific design; can remix for a new edition or change answers, and can share/replay the exact edition.
+## Product direction
+Pressure Cooker Poetry is an independent literary publication and participatory intellectual playground. It exists to publish poems, essays, visual work and approachable learning experiments without academic gatekeeping, commercial polish or algorithmic theatre.
 
-### Immutable content/behaviors (regardless of seed)
-- MAIN DESTINATIONS: Brain Candies (linguistics playground, playful learning tools) -> /brain-candy/; My Two Cents (owner's essays and poetry) -> /my-two-cents/; Contact -> /contact/; Mission Statement -> /about/. Learning Curve -> /learning/ is also retained. Exact wording of these five entry destinations must be recognizable even if displayed differently.
-- Existing authored poems, essays, credits and citations remain verbatim, accessible via /poems/ and /essays/. No generated random author prose is an entrance.
-- Seed + answers + renderer version reproduce an edition. New seed or remix creates a materially different composition. No login needed.
-- Every generated homepage has responsive art with mouse/touch/click behavior, optional local opt-in microphone-driven motion, and a reduced-motion/hold-still escape. No audio recording/transmission.
-- A discoverable but hidden-eye graphic/animation is present in EVERY generated edition and ALWAYS links to the same Easter-egg page (/the-eye/). Seed can change its graphic/placement, never its function.
-- Public routes are real destinations, not dummy buttons. Accessible keyboard and touch paths, 320px minimum width, reasonable contrast, preserved navigation.
+The site should help visitors read, discover, think, play with language and return. The owner's priority is writing and timely self-publishing, not maintaining an elaborate design system.
 
-### Per-edition generative design (NOT fixed templates)
-Answers -> emotional/tension vector -> weighted query over curated families/approved real assets -> independent seeded sampling of families + layout grammar + palette + type hierarchy + cutout layering + compositional masks + UI/button geometry + motion personality + responsive rearrangements -> rendered homepage.
+The voice is the Gutter Professor: punk, curious, funny when useful, intellectually serious without credential worship. The site is anti-elitist and anti-gatekeeping. Learning happens through curiosity, essays, experiments, sources and conversation, not a compulsory course funnel.
 
-Generative freedom affects: arrangement, density, art selection, masking, textures, graphic depth, navigation geometry, title composition, typography, color, scale, module rhythm, motion and spatial hierarchy. Every edition must be a coherent designed environment, not a palette swap, a shuffled card set, a zigzag grid, or a fixed layout with changed decorations. Use multiple art-direction grammars; do not force all answers through one graphic style. Quality is reviewed visually across substantially different seeds and viewports: automated tests catch regressions but cannot certify good art.
+## The front door
+- The homepage is a stable, readable editorial publication page. No questionnaire, mood intake, pressurization interstitial, seeded edition, personalization flow or generated homepage.
+- Show the mission statement verbatim: "Language Builds Worlds. Poetry Rebuilds Them."
+- Put actual authored work and clear reading links near the top. The visitor should immediately encounter writing, not a product demo.
+- Core destinations remain real, visible routes: Writing / My Two Cents (/my-two-cents/), Poems (/poems/), Essays (/essays/), Brain Candies (/brain-candy/), Learning Curve (/learning/), About / Mission (/about/), Contact (/contact/).
+- Navigation must be consistent, keyboard accessible, touch accessible, responsive from 320px upward and free of dead links.
+- No account wall, visitor profiling, behavioral tracking or forced onboarding.
 
-### Mandatory source-first rule
-All OWNER-SUPPLIED Cosmos, Pinterest, Are.na, screenshot, archive and original-art references are FIRST-CLASS visual evidence. Catalog each with URL/provenance, permissions, usable status and tags. Use licensed/owned files as production cutouts; if permission is unclear use the source to inform original composition, palette, masks and typography, without copying prohibited artwork. Do not ignore, silently replace, claim unimported assets exist, or fall back to generic filler when a required family is thin. No invented source or usage rights.
-The three Cutup Database screenshots approved 2026-11-19 illustrate QUALITY and GRAPHIC RICHNESS, NOT a template and NOT a request to build a Cutup Database homepage.
+## Editorial and visual direction
+- Content first. Typography, hierarchy, spacing and navigation serve reading.
+- Visual language: independent press, punk zine, marginalia, print culture and the Gutter Professor sensibility. Expressive but restrained enough that long-form writing stays comfortable.
+- Use a coherent small design system across the homepage and reading pages. Mobile is a deliberate layout, not a shrunken desktop.
+- Interactions are optional and subordinate to reading. Do not add motion, sound, personalization or novelty controls unless they materially help the content.
+- Do not use generic SaaS/blog templates, filler cards, fabricated copy, invented image provenance or placeholder links.
+- Existing approved assets may be reused with provenance intact. Do not silently delete or replace the owner's useful assets. Do not claim unimported Cosmos, Pinterest or Are.na material has been ingested.
 
-### Explicitly retired / never return to front door
-The Kitchen/pantry/fridge/nutrition labels; poem-first homepage; 3x10 visual picker; palette-only recipe rooms; cutup maker as /; generic blog or SaaS templates; fixed graphic grid with random wallpaper; unapproved old screenshots/prototypes; automatic swapping in a prior layout when a new family is missing. Existing cutup experiment stays isolated at /lab/cutup/ and may never take /.
-Old branches, old PRs and historical instructions are NEVER merged to main as a restoration. Cherry-pick only reviewed NEW code that obeys this architecture, starting from current main.
+## Content preservation
+- Preserve content/poems.json and content/essays.json verbatim. Every poem line, essay body, citation, receipt, author credit and source URL remains accessible.
+- Preserve existing functional destinations and tools, including Brain Candy, Learning Curve, Contact form, /lab/cutup/, and /the-eye/. They may be redesigned later, but do not remove their content or functionality during the homepage reset.
+- Keep the exact mission statement unchanged everywhere it is displayed.
+- Historical design and code may remain in the repository for recovery and provenance, but retired questionnaire code must not be loaded by the public homepage.
 
-### Production invariant / release protocol
-- ONE public site: https://pressurecookerpoetry.com, ONE Netlify project: pressurecookerpoetry, ONE deployment source: current GitHub main branch of imagetoform/pressure-cooker-poetry. No alternate pre-production maze.
-- Ship production edits against current main only, without resetting to an archived branch. No independent agent may force-push, override a concurrent edit, or deploy a different project.
-- Build-time architecture_contract.py is a deploy blocker; run on every build. CI additionally tests browser flow and real destinations, seeded replay and diverse seeds. A failed gate must prevent publish, not silently restore older site code.
-- After EACH production change verify deploy state AND actual public URL. Report accurately three distinct statuses: SOURCE CHANGED, DEPLOY READY, PUBLIC SITE VERIFIED. Never call a PR/commit/screenshot alone 'live'.
-- If main changes during a write, stop, rebase the intended patch on current main, recheck, and commit without erasing parallel work.
-- Every agent first reads THIS document, then README/AGENTS.md; old directives inside docs/history are historical only.
-- Changes to this architecture require the owner's explicit 'reopen D-42' request, an updated CANON and updated regression checks in the same change.
+## Release and safety rules
+- One public site: https://pressurecookerpoetry.com, one Netlify project: pressurecookerpoetry, one deployment source: current GitHub main branch of imagetoform/pressure-cooker-poetry.
+- Work on a dedicated branch from the current main. Never force-push, overwrite concurrent work or restore an archived branch.
+- Update this CANON and the architecture regression checks together whenever the product architecture changes.
+- Run the build and CI tests. Verify key routes at 320px and desktop, authored writing integrity, links, contact form, and the exact mission statement.
+- After any production deployment report three separate states: SOURCE CHANGED, DEPLOY READY, PUBLIC SITE VERIFIED. A commit or PR is not a live site.
+- Preview and test before merging. Do not publish merely because source code has changed.
 
-### Current factual state / known gaps
-As of the main snapshot bf10433 (2026-11-19), the questionnaire-first site with 4 questions and a seed-biased renderer is already published. Only a subset of the whole desired artistic diversity is implemented: five grammar families existed at the time of reset, while 30 named movement families and 509 catalogued cutouts exist. The owner-supplied Cosmos/Pinterest/Are.na corpus is not yet fully ingested or cleared; do NOT claim otherwise. D-42 is the TARGET and mandatory operating contract, not proof that every creative ambition has already shipped. The CI gate verifies the route/flow/behavioral spine, not an automatic guarantee of artistic excellence.
-
-### Historical preservation, without active authority
-Earlier full canon: docs/history/CANON-pre-D42-2026-11-19.md.
-Earlier agent instructions: docs/history/AGENTS-pre-D42-2026-11-19.md and docs/history/site-AGENTS-pre-D42-2026-11-19.md.
-Earlier design: docs/history/DESIGN-pre-D42-2026-11-19.md.
-Earlier go-live plan: docs/history/GO_LIVE_PLAN-pre-D42-2026-11-19.md.
+## Current state and known gaps
+This reset changes the front-door architecture first. It does not claim that every interior destination has received a full visual redesign. Brain Candy and other specialist tools may retain their current visual systems until reviewed separately. The existing poem and essay content stores remain the source of truth.
