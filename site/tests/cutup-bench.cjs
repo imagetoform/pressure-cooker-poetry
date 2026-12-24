@@ -37,7 +37,7 @@ for(const [name,vp,touch] of [['desk',{width:1280,height:900},false],['phone',{w
  // glue stick: first half of word one + second half of word two
  await tool('Glue stick');const hs=p.locator('.scrap.half');
  const c1=await box(hs.nth(0)),c2=await box(hs.nth(3));const t1=await hs.nth(0).textContent(),t2=await hs.nth(3).textContent();
- await tap(c1.x+c1.width/2,c1.y+c1.height/2);await p.waitForTimeout(100);const c2b=await box(p.locator('.scrap.half',{hasText:t2}).first());await tap(c2b.x+c2b.width/2,c2b.y+c2b.height/2);await p.waitForTimeout(250);
+ await tap(c1.x+c1.width/2,c1.y+c1.height/2);await p.waitForTimeout(100);const c2b=await box(p.locator('.scrap.half',{hasText:new RegExp("^"+t2.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"$")}).first());await tap(c2b.x+c2b.width/2,c2b.y+c2b.height/2);await p.waitForTimeout(250);
  sc=await p.locator('.scrap').allTextContents();const coined=sc.find(t=>t===t1.replace(/[^\p{L}'’]+$/u,'')+t2.replace(/^[^\p{L}'’]+/u,''));ok(log,!!coined,'glue stick joined "'+t1+'" + "'+t2+'" -> "'+coined+'"');
  // hand: drag four pieces (measure right before each drag; stay inside the screen)
  await tool('Hand');let movedN=0;
