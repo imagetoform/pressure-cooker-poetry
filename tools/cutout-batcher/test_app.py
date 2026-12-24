@@ -95,7 +95,7 @@ class Win(unittest.TestCase):
         self.w.show(); self.pics = self.w.batch.d["images"]
 
     def tearDown(self):
-        self.w.close(); self.wait(); self.t.cleanup()
+        self.wait(); self.w.close(); self.t.cleanup()
 
     def wait(self, more=lambda: True, s=60):
         end = time.time() + s

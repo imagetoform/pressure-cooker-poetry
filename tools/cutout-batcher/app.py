@@ -3,10 +3,9 @@
     python app.py                 the window
     python app.py --check DIR     cut and trace every picture in DIR without a window, to test a build
 """
-import io
+import multiprocessing
 import os
 import queue
-import re
 import sys
 import threading
 import time
@@ -83,12 +82,16 @@ def photoshop():
         return None
 
 
-class Lane(threading.Thread):
-    """One background worker with its own queue. Jobs run in order; each reports back on the window's thread."""
-    def __init__(self, done):
-        super().__init__(daemon=True)
+def calm():
+    vector.cv2.setNumThreads(1)
+
+
+class Lane:
+    """Background workers sharing one queue. Jobs start in order; each reports back on the window's thread."""
+    def __init__(self, done, workers=1):
         self.q, self.done, self.busy = queue.Queue(), done, 0
-        self.start()
+        for _ in range(workers):
+            threading.Thread(target=self.run, daemon=True).start()
 
     def put(self, fn, then):
         self.busy += 1
@@ -101,6 +104,8 @@ class Lane(threading.Thread):
                 r = (fn(), None)
             except sources.Refused as e:
                 r = (None, str(e))
+            except multiprocessing.TimeoutError:
+                r = (None, "It took too long.")
             except Exception as e:
                 traceback.print_exc()
                 r = (None, "%s" % e or type(e).__name__)
@@ -200,7 +205,10 @@ class Window(QtWidgets.QMainWindow):
         self.subject = cutter.Subject()
         self.job_done.connect(self.finish)
         self.more.connect(self.take)
-        self.cutting, self.tracing, self.fetching = (Lane(self.job_done) for _ in range(3))
+        # tracing runs in its own processes: inside this one it would freeze the window
+        n = max(1, min(4, (os.cpu_count() or 2) // 2))
+        self.pool = multiprocessing.get_context("spawn").Pool(n, calm)
+        self.cutting, self.tracing, self.fetching = Lane(self.job_done), Lane(self.job_done, n), Lane(self.job_done)
         self.toast, self.batch, self.rows, self.seen_files, self.own_copy = Toast(), None, {}, set(), 0
         self.build()
         QtWidgets.QApplication.clipboard().dataChanged.connect(self.copied)
@@ -573,7 +581,7 @@ class Window(QtWidgets.QMainWindow):
                 a = np.array(Image.open(f).convert("RGBA"))
             except FileNotFoundError:                   # tossed at the very moment it was being opened
                 a = np.array(Image.open(b.path(piece)).convert("RGBA"))
-            return vector.trace(a)
+            return self.pool.apply_async(vector.trace, (a,)).get(300)
 
         def then(r):
             svg, about = r
@@ -807,12 +815,14 @@ class Window(QtWidgets.QMainWindow):
         if self.batch.d["images"]:
             self.batch.save()
             self.batch.contact_sheet()
+        self.pool.terminate()
         e.accept()
 
 
 def check(src, out):
     """Prove a build works without a window: cut and trace a folder, print one line each."""
     b, s, bad = B.Batch(out), cutter.Subject(), 0
+    pool = multiprocessing.get_context("spawn").Pool(2, calm)
     for data, name in sources.files([src]):
         title, credit = sources.label(name)
         t = time.time()
@@ -822,7 +832,7 @@ def check(src, out):
         c, rec["cut"] = cutter.cut(cutter.load(data), "auto", subject=s)
         rec["pieces"] = b.write_pieces(rec["name"], cutter.pieces(c))
         for p in rec["pieces"]:
-            svg, about = vector.trace(np.array(Image.open(b.path(p))))
+            svg, about = pool.apply_async(vector.trace, (np.array(Image.open(b.path(p))),)).get(120)
             f = b.svg_path(p)
             f.parent.mkdir(exist_ok=True)
             f.write_text(svg, encoding="utf-8")
@@ -832,11 +842,13 @@ def check(src, out):
         print("%-40s %-20s %2d pieces  %.1fs" % (rec["name"][:40], rec["cut"], len(rec["pieces"]), time.time() - t), flush=True)
     b.save()
     b.contact_sheet()
+    pool.terminate()
     print("CHECK", "FAILED %d" % bad if bad or not b.d["images"] else "PASSED", len(b.d["images"]), "pictures")
     return 1 if bad or not b.d["images"] else 0
 
 
 def main():
+    multiprocessing.freeze_support()
     if sys.stdout is None:                              # a windowed .exe has no console
         log = open(os.path.join(os.environ.get("TEMP", "."), "cutout-batcher.log"), "w", encoding="utf-8", buffering=1)
         sys.stdout = sys.stderr = log
@@ -851,7 +863,7 @@ def main():
     w.show()
     if "--shot" in sys.argv:                            # open, photograph the window, close: used to test a build
         f = sys.argv[sys.argv.index("--shot") + 1]
-        QtCore.QTimer.singleShot(2500, lambda: (w.grab().save(f), app.quit()))
+        QtCore.QTimer.singleShot(2500, lambda: (w.grab().save(f), w.close(), app.quit()))
     code = app.exec()
     sys.stdout.flush()
     os._exit(code)                                      # don't wait for a cut in progress: reopening the batch picks it up again
