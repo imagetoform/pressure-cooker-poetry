@@ -1,26 +1,33 @@
-# PRESSURE COOKER POETRY — GENERATIVE DESIGN DOCTRINE D-42
-Source of truth: docs/CANON.md. This is the current visual directive. Old DESIGN.md versions are in docs/history, not production targets.
+# PRESSURE COOKER POETRY — EDITORIAL DESIGN DIRECTION
 
-## What the references mean
-The owner's three Cutup Database images and the supplied Cosmos, Pinterest, Are.na, and personal archive material establish the expected sophistication of layered, masked, type-led, immersive editorial design. They DO NOT establish a permanent card grid, cutup database, beige or black foundation, fixed palette, or a homepage made of a random poem. They are input evidence, not the desired constant output.
-Honor owner-supplied visual evidence in ALL families, including composition, interactive affordances, visual grammar, color relationships, typography, masked assets, texture, UI and motion, subject to source rights and provenance.
+Source of truth: docs/CANON.md.
 
-## What the renderer must decide per seed
-1. emotional associations, contradictory tensions and family weights from visitor responses;
-2. selection and hierarchy of compatible and contrasting design-family kits;
-3. full-page composition grammar: asymmetric/lateral, inverted, newspaper/archival, typographic monument, collage organism, immersive layered scene, or new grammars;
-4. section grid, negative space, foreground/background graphics, image masks, cropping, depth, typography scales/weights;
-5. palette relationships and texture treatment;
-6. navigation, doors, cards, buttons, control geometries and section transitions;
-7. each image's motion response, while preserving the same interaction contract in every edition;
-8. mobile/tablet layout as an authored rearrangement, not shrink-to-fit desktop.
+## The job of the design
+Make the writing easy to find, inviting to read and worth returning to. The homepage is a publication front door, not an interactive product demo. The owner's time belongs in writing, research and publishing rather than maintaining elaborate homepage mechanics.
 
-The renderer must generate materially different *structures* for different seeds, not just recolor and reposition one generic layout. Do not add zigzags/dots as filler. The graphic composition must use real approved cutouts. Fixed content destinations remain findable.
+## Visual character
+- Independent press, punk zine, print-shop ephemera, editorial typography and marginalia.
+- The Gutter Professor: intellectually ambitious, irreverent, anti-elitist and welcoming.
+- Strong type hierarchy, deliberate whitespace, paper/ink contrast, restrained red accents and occasional acidic notes.
+- A little visual friction is welcome. Reading fatigue is not.
+- Avoid generic SaaS cards, corporate gradients, endless motion, fake dashboards, forced onboarding and decoration that competes with the words.
 
-## Fixed behavior
-Questionnaire first; no generated splash before answers. Animated loading after final answer. Fully generated homepage after loading. All worlds retain Brain Candies, My Two Cents, Contact, Mission Statement and Learning Curve. All worlds include interactive art and an eye that links to /the-eye/. Local opt-in audio only. Reduced motion and keyboard touch support.
+## Page hierarchy
+1. Site identity and clear navigation.
+2. Mission statement and a concise explanation of the publication.
+3. Featured authored work with direct links to full poems and essays.
+4. Clear doors to My Two Cents, Brain Candies and Learning Curve.
+5. About, mission and contact links.
+6. Reading pages use a consistent comfortable typography and spacing system.
 
-## Acceptance
-Review at least six different seeds, including contrast in answer sets and at 320px, 390px, 768px, 1280px. Reject visual sameness, repeated structural skeletons, clashing visual layering that hides navigation, unattributed inputs or dead controls. 'Passes tests' does not equal 'artistically approved'.
+## Interaction and accessibility
+- Static by default. Interactions must have a content purpose.
+- Keyboard focus must be visible; links and controls must work by touch.
+- Support 320px minimum viewport width with no horizontal overflow.
+- Respect reduced-motion preferences.
+- No third-party runtime font/CDN dependencies, tracking, accounts or visitor profiling.
 
-Current implementation has limited layout grammar diversity: the aim is a durable generative *system*, not a promise that today's code already achieves unlimited variation.
+## Content integrity
+Use existing authored writing and verified local assets. Preserve the exact mission statement and all poem lines, essay bodies, citations, receipts and credits. No invented copy presented as authored work, no invented asset provenance, and no silently discarded useful source material.
+
+A passing test suite verifies structure and behavior, not artistic quality. Keep the design restrained enough that publishing the next piece is easier than redesigning the site again.

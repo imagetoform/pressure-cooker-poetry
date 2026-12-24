@@ -1,51 +1,56 @@
-"""D-42 production architecture gate. Runs locally AND as part of Netlify build.
-Prevents obsolete front doors or missing fixed destinations from publishing.
-Art quality still requires human review across seeds; these are structural invariants.
+"""Content-first publication architecture gate.
+Runs locally and as part of the Netlify build. Protects the new front door,
+locked mission statement, authored content stores and real destinations.
 """
 from pathlib import Path
+import json
 import re
-import sys
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = REPO / "site"
-def txt(p):
-    f = REPO / p
-    assert f.is_file(), f"Missing required D-42 file: {p}"
-    return f.read_text(encoding="utf-8")
+
+def txt(path):
+    file = REPO / path
+    assert file.is_file(), f"Missing required publication file: {path}"
+    return file.read_text(encoding="utf-8")
 
 def require(check, label):
     if not check:
-        raise AssertionError("D-42 regression blocked: " + label)
+        raise AssertionError("Publication architecture blocked: " + label)
 
 canon = txt("docs/CANON.md")
 index = txt("site/landing/index.html")
-js = txt("site/landing/mood.js")
-css = txt("site/landing/mood.css")
-alive = txt("site/alive/alive.js")
+css = txt("site/landing/home.css")
+about = txt("site/landing/about/index.html")
 build = txt("site/tools/build.py")
-require("D-42" in canon and "HARD RESET" in canon, "definitive canon missing")
-require("mood.js" in index and 'id="app"' in index and "show-questions" in index, "the question-first entrance was replaced")
-require("cutup/app.js" not in index and "site/live" not in index and "kitchen.js" not in index, "obsolete homepage script")
-require("const questions=[" in js and "function renderQ()" in js, "questionnaire no longer first")
-require("function renderLoading()" in js and "pressure-transition" in js, "animated loading between intake and reveal missing")
-require("function renderWorld(" in js and "scoreFamilies" in js and "chooseArt" in js and "PCP.prng.makeRng" in js, "seeded family-driven renderer removed")
-require("if(!restore())renderQ()" in js, "direct entry bypasses questionnaire")
-require("function restore()" in js and "seed" in js and "revision" in js, "reproducible share links removed")
-require("data-layout" in js and "composition-" in js, "structural layout variation removed")
-for title, route in [("Brain Candies", "/brain-candy/"), ("My Two Cents", "/my-two-cents/"),
-                     ("Contact", "/contact/"), ("Mission Statement", "/about/"),
-                     ("Learning Curve", "/learning/")]:
-    require(title in js and route in js, f"fixed destination missing: {title}")
-require("/the-eye/" in js and "secret-eye" in js, "seed-independent hidden-eye path removed")
-require("alive.js" in index and "PCP.alive.attach" in js and ".stage-art" in alive,
-        "shared reactive cutout engine disconnected")
-require("PCP.alive.listen()" in js and "PCP.alive.still(" in js,
-        "opt-in audio or hold-still control removed")
-require("prefers-reduced-motion" in css and "pressure-transition" in css,
-        "reduced motion / loading screen not styled")
-for path in ["site/landing/my-two-cents/index.html","site/landing/the-eye/index.html",
-             "site/landing/brain-candy/index.html","site/landing/contact/index.html",
-             "site/landing/about/index.html","site/landing/learning/index.html"]:
-    require((REPO / path).is_file(), f"dead destination {path}")
-require("architecture_contract" in build, "build must invoke its own regression gate")
-print("D-42 architecture contract: PASS (questionnaire -> loading -> generated homepage, fixed destinations, eye, alive input, seeded link)")
+poems = json.loads(txt("content/poems.json"))
+essays = json.loads(txt("content/essays.json"))
+mission = "Language Builds Worlds. Poetry Rebuilds Them."
+
+require("D-42 REOPENED" in canon and "questionnaire" in canon.lower(), "reopened architecture decision missing")
+require(mission in canon and mission in index and mission in about, "locked mission statement changed or missing")
+require('id="main"' in index and 'href="/my-two-cents/"' in index, "homepage is not a readable publication front door")
+require("home.css" in index and "mood.js" not in index and "mood.css" not in index, "retired questionnaire renderer is still loaded")
+require("data-answer" not in index and "pressure-transition" not in index and "show-questions" not in index, "retired intake/pressurization UI returned")
+require("Gutter" in index and "Professor" in index, "publication voice missing")
+require("First Mark" in index and "/poems/arsonist-01-first-mark/" in index, "authored poem is not featured")
+require("Grimoire, Grammar, Glamour" in index and "/essays/grimoire-grammar-glamour/" in index, "authored essay is not featured")
+for title, route in [
+    ("Writing", "/my-two-cents/"), ("Brain Candies", "/brain-candy/"),
+    ("Learning Curve", "/learning/"), ("About", "/about/"), ("Contact", "/contact/"),
+    ("Poems", "/poems/"), ("Essays", "/essays/")
+]:
+    require(route in index, f"homepage destination missing: {title}")
+require("@media" in css and "max-width" in css and "prefers-reduced-motion" in css, "responsive/reduced-motion stylesheet missing")
+for path in [
+    "site/landing/my-two-cents/index.html", "site/landing/brain-candy/index.html",
+    "site/landing/contact/index.html", "site/landing/about/index.html",
+    "site/landing/learning/index.html", "site/landing/the-eye/index.html",
+    "site/landing/lab/cutup/index.html"
+]:
+    require((REPO / path).is_file(), f"existing destination missing: {path}")
+require("architecture_contract" in build, "build must invoke its regression gate")
+require(len(poems) > 0 and len(essays) > 0, "authored content stores must not be empty")
+require(all(p.get("stanzas") for p in poems), "poem source data missing stanzas")
+require(all(e.get("body") and e.get("receipts") is not None for e in essays), "essay source data missing body or receipts")
+print(f"Publication architecture: PASS ({len(poems)} poems, {len(essays)} essays, mission, homepage and destinations)")
