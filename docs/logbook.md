@@ -1,3 +1,18 @@
+## 2026-12-24 01:00 — Separate vector library of every cutout
+
+### What was asked
+Brandon: vectorize all the cutouts, so they fit any size, and keep them in a separate vector library.
+
+### Done
+| Action | Detail |
+|--------|--------|
+| Tracer | `tools/cutouts/vectorize.py`: finds each cutout's flat inks, then potrace once per ink on an enlarged copy, stacked light to dark. Checks its own colours and looks again if it lost one. Eye-picked inks go in `vectorize_overrides.json`. |
+| Library | `library/cutouts-vector/`: 1,265 SVGs, a manifest joined by id, and a README. 897 marked `clean`, 368 marked `poster` (photos, shading, heavy grain). |
+| Checked | Every SVG was rendered beside its source and looked at on contact sheets. None is empty or holds an embedded image; sizes match. |
+
+### Open / notes
+Nothing on the site uses these yet, and `library/cutouts/` is unchanged. Many detailed pieces are heavier than their image version (88 are over 1 MB before compression), so check `bytes` before shipping one. Traced from 720 px copies: bigger masters would trace better. The 9 `held` cutouts are here too and stay held.
+
 ## 2026-11-28 05:41 — Paste-up wall sandbox (/lab/wall/): cutouts as the whole page
 
 ### What was asked
