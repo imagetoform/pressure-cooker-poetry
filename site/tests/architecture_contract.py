@@ -41,7 +41,7 @@ for title, route in [
     ("Poems", "/poems/"), ("Essays", "/essays/")
 ]:
     require(route in index, f"homepage destination missing: {title}")
-require("prefers-reduced-motion" in css and "320px" not in css, "responsive/reduced-motion stylesheet missing")
+require("@media" in css and "max-width" in css and "prefers-reduced-motion" in css, "responsive/reduced-motion stylesheet missing")
 for path in [
     "site/landing/my-two-cents/index.html", "site/landing/brain-candy/index.html",
     "site/landing/contact/index.html", "site/landing/about/index.html",
