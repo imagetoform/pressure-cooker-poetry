@@ -40,7 +40,9 @@ class ScoutBatchTests(unittest.TestCase):
     def test_discovery_ids_are_stable_and_pending(self):
         self.assertEqual({r["item_id"] for r in self.discoveries}, EXPECTED_ITEMS)
         self.assertEqual(len({r["url"] for r in self.discoveries}), 5)
+        family_ids = {movement["id"] for movement in self.catalog["movements"]}
         for record in self.discoveries:
+            self.assertIn(record["family"], family_ids)
             self.assertEqual(record["id"], hashlib.sha256(record["url"].encode("utf-8")).hexdigest()[:16])
             self.assertTrue(record["url"].startswith("https://"))
             self.assertTrue(record["preview_url"].startswith("https://"))
