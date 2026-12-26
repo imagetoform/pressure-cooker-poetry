@@ -170,6 +170,25 @@ def cutouts():
     return len(lab)
 
 
+# ---------- vector cutouts on torn paper (/lab/collage/) ----------
+def paper_cutouts():
+    """/assets/vector/<id>.svg: each picked vector with its ragged paper backing slipped underneath, plus pool.js.
+    The picks and outlines come from tools/cutouts/paper_backing.py; the traced library files are not changed."""
+    lib = REPO / "library/cutouts-vector"
+    files = {v["id"]: REPO / v["file"] for v in json.loads((lib / "manifest.json").read_text(encoding="utf-8"))}
+    out, pool, m = PUB / "assets/vector", [], 34
+    out.mkdir(parents=True, exist_ok=True)
+    for cid, p in sorted(json.loads((lib / "paper.json").read_text(encoding="utf-8")).items()):
+        svg = files[cid].read_text(encoding="utf-8")
+        w, h = p["w"] + 2 * m, p["h"] + 2 * m
+        head = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%d %d %d %d">'
+                '<path fill="#f8f3e9" transform="translate(2 2)" d="%s"/>' % (w, h, 2 - m, 2 - m, w, h, p["d"]))
+        (out / (cid + ".svg")).write_text(head + svg[svg.index(">") + 1:], encoding="utf-8")
+        pool.append([cid, w, h, p["role"]])
+    (out / "pool.js").write_text("window.PCP=window.PCP||{};PCP.vectorPool=" + json.dumps(pool, separators=(",", ":")) + ";\n", encoding="utf-8")
+    return len(pool)
+
+
 # ---------- Brain Candy: the writing the Cut-Up Bench works on ----------
 def bench_writing():
     """/brain-candy/writing.json: every poem and essay, words exactly as stored.
@@ -198,6 +217,7 @@ def main():
     shutil.copytree(SITE / "cutup", PUB / "cutup")
     print("poems %d, essays %d, food bank %d, cutouts %d" % (poems(), essays(), food_bank(), cutouts()))
     print("brain candy bench: %d pieces of writing" % bench_writing())
+    print("vector cutouts on paper: %d" % paper_cutouts())
     print("built", sum(1 for p in PUB.rglob("*") if p.is_file()), "files into", PUB)
 
 
