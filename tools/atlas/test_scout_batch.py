@@ -7,14 +7,11 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 DISCOVERIES = ROOT / "library" / "atlas" / "discoveries.json"
 MANIFEST = ROOT / "library" / "cutouts" / "manifest.json"
+CATALOG = ROOT / "library" / "catalog.json"
 EXPERIMENT = ROOT / "docs" / "experiments" / "pressure-print-study-01" / "index.html"
-EXPECTED_ITEMS = {"PCP-029", "PCP-030", "PCP-031", "PCP-032", "PCP-033"}
-EXPECTED_ASSETS = {
-    "own-lz-076-00",
-    "own-lz-193-01",
-    "own-lz-210-00",
-    "own-lz-258-00",
-}
+EXPECTED_PUBLIC_ITEMS = {"PCP-029", "PCP-030", "PCP-031", "PCP-032", "PCP-033"}
+EXPECTED_ASSETS = {"own-lz-076-00", "own-lz-193-01", "own-lz-210-00", "own-lz-258-00"}
+EXPECTED_ARENA_BLOCKS = {"13731812", "16683342", "18581763", "1947831", "29700793", "37994090", "38548205", "40771651", "42796093", "52363617"}
 
 class ImageParser(HTMLParser):
     def __init__(self):
@@ -33,20 +30,22 @@ class ScoutBatchTests(unittest.TestCase):
     def setUpClass(cls):
         cls.discoveries = json.loads(DISCOVERIES.read_text(encoding="utf-8"))
         cls.manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        cls.catalog = json.loads((ROOT / "library" / "catalog.json").read_text(encoding="utf-8"))
+        cls.catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
         cls.html = EXPERIMENT.read_text(encoding="utf-8")
         cls.parser = ImageParser()
         cls.parser.feed(cls.html)
 
-    def test_discovery_ids_are_stable_and_pending(self):
-        self.assertEqual({r["item_id"] for r in self.discoveries}, EXPECTED_ITEMS)
-        self.assertEqual(len({r["url"] for r in self.discoveries}), 5)
-        family_ids = {movement["id"] for movement in self.catalog["movements"]}
+    def test_discovery_ids_and_urls_are_stable(self):
+        self.assertEqual(len({r["id"] for r in self.discoveries}), len(self.discoveries))
+        self.assertEqual(len({r["url"] for r in self.discoveries}), len(self.discoveries))
         for record in self.discoveries:
-            self.assertIn(record["family"], family_ids)
             self.assertEqual(record["id"], hashlib.sha256(record["url"].encode("utf-8")).hexdigest()[:16])
             self.assertTrue(record["url"].startswith("https://"))
-            self.assertTrue(record["preview_url"].startswith("https://"))
+
+    def test_new_public_references_are_complete_and_pending(self):
+        records = {r.get("item_id"): r for r in self.discoveries if r.get("item_id")}
+        for item_id in EXPECTED_PUBLIC_ITEMS:
+            record = records[item_id]
             self.assertEqual(record["status"], "research")
             self.assertEqual(record["rights"], "reference_only")
             self.assertEqual(record["cosmos_status"], "pending Cosmos save")
@@ -55,6 +54,32 @@ class ScoutBatchTests(unittest.TestCase):
             self.assertTrue(record["rights_note"])
             self.assertTrue(record["editorial_detail"])
             self.assertTrue(record["emotional_register"])
+            self.assertTrue(record["preview_url"].startswith("https://"))
+            self.assertIn(record["family"], {m["id"] for m in self.catalog["movements"]})
+
+    def test_owner_arena_blocks_and_cosmos_images_are_preserved(self):
+        arena = {r["block_id"]: r for r in self.discoveries if r.get("platform") == "are.na" and r.get("block_id")}
+        self.assertEqual(set(arena), EXPECTED_ARENA_BLOCKS)
+        for block_id, record in arena.items():
+            self.assertEqual(record["item_id"], f"ARENA-{block_id}")
+            self.assertEqual(record["cosmos_status"], "pending Cosmos save")
+            self.assertIsNone(record["cosmos_element_url"])
+        cosmos = [r for r in self.discoveries if r.get("source_id", "").startswith("cosmos-image-")]
+        self.assertEqual(len(cosmos), 4)
+        for record in cosmos:
+            self.assertEqual(record["cosmos_status"], "pending Cosmos save")
+            self.assertIsNone(record["cosmos_element_url"])
+
+    def test_code_references_are_not_executed(self):
+        code = [r for r in self.discoveries if r.get("kind") == "code-repository"]
+        self.assertGreaterEqual(len(code), 10)
+        for record in code:
+            self.assertEqual(record["execution_status"], "not executed")
+            self.assertEqual(record["cosmos_status"], "pending Cosmos save")
+        halftone = next(r for r in code if r["url"] == "https://github.com/artzdesignmo/halftone-mo")
+        self.assertEqual(halftone["license_spdx"], "MIT")
+        self.assertTrue(halftone["license_verified"])
+        self.assertIn("Do not run the full app", halftone["static_review_note"])
 
     def test_experiment_uses_only_kept_owner_cutouts(self):
         by_file = {r["file"]: r for r in self.manifest}
