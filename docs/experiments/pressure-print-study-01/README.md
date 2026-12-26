@@ -42,3 +42,29 @@ All five records are reference-only and pending Cosmos save. Rights are preserve
 - [Apple, “Chic. Not geek.” (1998)](https://www.vintageadarchive.net/archive/apple-imac-chic-not-geek) — © original rights holders; original scan preserved by Mac Mothership.
 
 **Cosmos destination:** [PCP Design Scout](https://www.cosmos.so/brandonrhodes/pcp-design-scout). No element permalink exists until the item is actually saved and verified.
+
+## Owner-source backfill from the Visual Atlas run
+
+The Atlas run on the owner-configured Pinterest, Cosmos and Are.na source registry produced 36 records in an automation branch. Its visual artifact and metadata were retained in this review branch because the scheduled run could not open its own PR (GitHub Actions token lacked pull-request write permission).
+
+The merged review registry contains 41 records: the 36 source-discovery records plus PCP-029–PCP-033. It preserves all owner source clusters and channels as source-only entries. The four owner Cosmos image references are queued as pending saves; their images could not be inspected in this run.
+
+### Enriched owner Are.na references
+
+| Stable source ID | Reference | Visual detail / emotional register |
+|---|---|---|
+| `ARENA-13731812` | [Boot Boyz Biz — Dress to Read](https://boot-boyz.biz/products/dress-to-read) | Terracotta shirt with an archival photo grid, captions and overprinted fragments; wearable archive, solidarity and playful defiance. |
+| `ARENA-18581763` | [Ezhishin — Native North American Typography](https://tdc.org/news/tdc-presents-ezhishin-the-first-ever-conference-on-native-north-american-typography/) | Community-led identity with custom letterforms inspired by Cherokee beadwork and colors referencing beadwork, powwow regalia and ribbon skirts; cultural continuity and self-determination. Study the authorship and process; do not extract motifs as decoration. |
+| `ARENA-1947831` | [Mark Fisher — Flatline Constructs](https://www.collectiveinkbooks.com/zer0-books/our-books/flatline-constructs) | 2018 cover photograph of concrete overpasses under restrained white type; industrial unease and techno-Gothic dread. The owner attachment's exact edition is unverified; do not redistribute the PDF. |
+| `ARENA-40771651` | [Nico Delort — A Girl Walks Home Alone at Night](https://shop.nicolasdelort.com/products/a-girl-walks-home-alone-at-night-ap) | Oil derricks dominate the night landscape beneath dense crosshatching and sparse white type; patient menace, solitude and industrial dread. The owner-saved article describes Delort's subtractive Claybord scratching process. |
+
+The remaining owner Are.na blocks are retained under their original block IDs even where the title is only an Instagram label or filename: `16683342`, `29700793`, `37994090`, `38548205`, `42796093` and `52363617`. Their visual contents and creators are not inferred from filenames; they remain pending Cosmos save.
+
+### Code research
+
+- **`PCP-CODE-001` — [Halftone Mo](https://github.com/artzdesignmo/halftone-mo):** MIT license verified. Static inspection only; no code executed. `app.js` has no external network calls, but `index.html` contains a remote Pro-validation fetch. Do not run the full app. The procedural sample artworks are excluded; the image-based two-ink halftone renderer is a candidate for isolated review on real owner cutouts.
+- [Creative UI Lab](https://github.com/Dhruvit2053/creative-ui-lab), [AE Text Animator](https://github.com/YananLee/ae-text-animator), and [Cinematic Motion Engine](https://github.com/roedyrustam/cinematic-motion-engine): MIT license files verified; static review only, not run.
+- [css-doodle](https://github.com/css-doodle/css-doodle): MPL-2.0 verified; retained as a reference but not cleared for implementation under the current PCP design-pass license policy.
+- [genart-monorepo](https://github.com/MichaelPaulukonis/genart-monorepo), [react-svg-big-plus-filters-plus-color-transitions](https://github.com/tgiachett/react-svg-big-plus-filters-plus-color-transitions), [Soft-Overcomes-Hard](https://github.com/gi-k-glacier-0705/Soft-Overcomes-Hard), [ledger](https://github.com/kyenzamomin/ledger), [generative-art-p5js](https://github.com/rahmakartika01/generative-art-p5js), and [portfolio-react](https://github.com/syubidin/portfolio-react): license not verified; not run or reused.
+
+All code repositories remain research leads. No scraped code was executed or copied.
