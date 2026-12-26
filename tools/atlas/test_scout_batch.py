@@ -33,6 +33,7 @@ class ScoutBatchTests(unittest.TestCase):
     def setUpClass(cls):
         cls.discoveries = json.loads(DISCOVERIES.read_text(encoding="utf-8"))
         cls.manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        cls.catalog = json.loads((ROOT / "library" / "catalog.json").read_text(encoding="utf-8"))
         cls.html = EXPERIMENT.read_text(encoding="utf-8")
         cls.parser = ImageParser()
         cls.parser.feed(cls.html)
