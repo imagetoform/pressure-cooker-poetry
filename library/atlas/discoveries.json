@@ -114,7 +114,7 @@
     "status": "research",
     "creator": "Emigre Inc.; Zuzana Licko; Rudy VanderLans",
     "date": "1989",
-    "family": "grunge-design-adjacent",
+    "family": "grunge-design",
     "emotional_register": "typographic friction; anxiety; mischievous experimentation",
     "editorial_detail": "Offset-printed pages collide oversized letterforms, pixel-like graphics, photographic fragments and dense type specimens; typography behaves like a noisy editorial voice rather than neutral furniture.",
     "rights_note": "LACMA records © Emigre Inc. Research reference only; no reproduction rights implied.",
@@ -124,7 +124,8 @@
     "source_priority": "secondary-public-archive; owner-curated sources remain primary",
     "cosmos_destination": "https://www.cosmos.so/brandonrhodes/pcp-design-scout",
     "cosmos_status": "pending Cosmos save",
-    "cosmos_element_url": null
+    "cosmos_element_url": null,
+    "family_note": "Postmodern experimental typography adjacent to grunge design; this is a provisional family placement, not a taxonomy rename or merge."
   },
   {
     "id": "06f9b8a98d6fc966",
