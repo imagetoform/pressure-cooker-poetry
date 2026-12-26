@@ -1,7 +1,7 @@
 # Cutout vector library
 
 An SVG of every cutout in `../cutouts/manifest.json`, asked for by Brandon on 2026-12-24, so a cutout can be drawn at
-any size. This is a separate library: the site build does not read it and nothing in `../cutouts/` was changed.
+any size. This is a separate library: Only the /lab/collage/ sandbox reads it and nothing in `../cutouts/` was changed.
 
 | | |
 |---|---|

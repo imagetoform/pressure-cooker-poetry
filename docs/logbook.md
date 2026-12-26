@@ -1,3 +1,19 @@
+## 2026-12-26 02:50 — Torn-paper homepage sandbox (/lab/collage/)
+
+### What was asked
+Brandon, with a Cutup Database picture: this overall look is what PCP should look like. The boxes could be the site's pages, each with vector cutouts placed at random on every load, and the words should be different.
+
+### Done
+| Action | Detail |
+|--------|--------|
+| Page | `site/landing/lab/collage/`, noindex and unlinked. Torn-paper hero with the mission statement, nine boxes that are real pages, a working search and filters over the 58 pieces, a poem scrap, a cut-up band. |
+| Random art | A fresh seed each load picks cutouts, colours, tears, phrases and poem. `#seed` in the address replays a layout. |
+| Vectors | `tools/cutouts/paper_backing.py` picks 201 cutouts and draws each a torn paper backing (`library/cutouts-vector/paper.json`). `build.py` joins them into `/assets/vector/`. The traced files are unchanged. |
+| Test | `site/tests/collage.cjs`, added to CI. |
+
+### Open / notes
+/ is unchanged. Making this the front door replaces the questionnaire, so it needs Brandon's yes plus CANON and contract changes. PR 23 already drafts a homepage without the questionnaire. The paper and ink textures and the torn shapes are generated; every picture is a library cutout.
+
 ## 2026-12-24 01:00 — Separate vector library of every cutout
 
 ### What was asked

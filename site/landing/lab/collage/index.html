@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-assets="/assets/vector/" data-writing="/brain-candy/writing.json">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Torn-paper homepage · PCP lab</title>
+<!-- SANDBOX for the torn-paper look the owner picked on 2026-12-26. Unlinked; not the front door. -->
+<link rel="stylesheet" href="collage.css">
+</head>
+<body>
+<a class="skip" href="#rooms">Skip to the rooms</a>
+
+<header class="bar">
+  <a class="brand" href="/">Pressure Cooker Poetry<svg viewBox="0 0 220 20" aria-hidden="true"><path d="M4 14C40 4 84 3 118 6 90 9 66 13 52 18 92 9 146 5 214 4 182 8 160 11 148 15"/></svg></a>
+  <nav aria-label="Main">
+    <a href="/my-two-cents/">My Two Cents</a>
+    <a href="/brain-candy/">Brain Candies</a>
+    <a href="/learning/">Learning Curve</a>
+    <a href="/about/">Mission Statement</a>
+    <a class="hot" href="/contact/">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="mission">
+  <div class="scene" id="heroScene" aria-hidden="true"></div>
+  <div class="heroText">
+    <h1 id="mission" aria-label="Language Builds Worlds. Poetry Rebuilds Them."></h1>
+    <p class="sub"><span class="strip" data-c="paper">Poems, essays, word games and free lessons. No account, no tracking.</span></p>
+    <form class="search" id="search" role="search">
+      <label class="hide" for="q">Search the poems and essays</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="Search the writing: rain, mother, empire">
+      <button class="hot">Search</button>
+    </form>
+    <div class="quick">
+      <button type="button" class="line" id="surprise">Read me something</button>
+      <button type="button" class="line" id="shuffle">Paste it up again</button>
+      <button type="button" class="line" id="keep">Copy this layout's link</button>
+      <span id="said" role="status"></span>
+    </div>
+  </div>
+</section>
+<div class="tear" data-c="paper"></div>
+
+<div class="body">
+  <aside aria-labelledby="findT">
+    <details id="find" open>
+      <summary><h2 id="findT"><span class="strip" data-c="kraft">Find a piece</span></h2></summary>
+      <form id="filters">
+        <fieldset><legend>Where it's from</legend><div id="books"></div></fieldset>
+        <div class="len"><label for="max">Length</label><input id="max" type="range" min="0" max="5" value="5"><output id="maxT" for="max">Any length</output></div>
+        <fieldset><legend>Words to start with</legend><div class="words" id="words"></div></fieldset>
+        <button type="reset" class="clear">Clear all</button>
+      </form>
+    </details>
+    <section class="scrap" id="scrap" aria-label="A poem to start with"></section>
+  </aside>
+  <div>
+    <section id="results" hidden aria-labelledby="found"><h2 id="found" tabindex="-1"></h2><ol id="list"></ol></section>
+    <section id="rooms" tabindex="-1" aria-label="Rooms"><div class="grid" id="grid"></div></section>
+  </div>
+</div>
+</main>
+
+<div class="tear flip" data-c="ink"></div>
+<footer class="foot">
+  <div class="scene" id="footScene" aria-hidden="true"></div>
+  <h2 id="make" aria-label="Cut Up Your Own"></h2>
+  <p>Take a poem apart, move the scraps around, and see what else it was saying.</p>
+  <div class="do"><a class="lime" href="/lab/cutup/">Make a cutup</a><a class="line" href="/brain-candy/">Play the word games</a><a class="line" href="/contact/">Send us your own</a></div>
+</footer>
+<noscript><p class="nojs"><a href="/poems/">Poems</a> <a href="/essays/">Essays</a> <a href="/brain-candy/">Brain Candies</a> <a href="/my-two-cents/">My Two Cents</a> <a href="/learning/">Learning Curve</a> <a href="/about/">Mission Statement</a> <a href="/contact/">Contact</a></p></noscript>
+<script src="/shared/prng.js"></script>
+<script src="/assets/vector/pool.js"></script>
+<script src="collage.js"></script>
+</body>
+</html>
