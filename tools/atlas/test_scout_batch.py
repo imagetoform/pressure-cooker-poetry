@@ -9,7 +9,7 @@ DISCOVERIES = ROOT / "library" / "atlas" / "discoveries.json"
 MANIFEST = ROOT / "library" / "cutouts" / "manifest.json"
 CATALOG = ROOT / "library" / "catalog.json"
 EXPERIMENT = ROOT / "docs" / "experiments" / "pressure-print-study-01" / "index.html"
-EXPECTED_PUBLIC_ITEMS = {"PCP-029", "PCP-030", "PCP-031", "PCP-032", "PCP-033"}
+EXPECTED_PUBLIC_ITEMS = {"PCP-029", "PCP-030", "PCP-031", "PCP-032", "PCP-033", "PCP-038", "PCP-039", "PCP-040"}
 EXPECTED_ASSETS = {"own-lz-076-00", "own-lz-193-01", "own-lz-210-00", "own-lz-258-00"}
 EXPECTED_ARENA_BLOCKS = {"13731812", "16683342", "18581763", "1947831", "29700793", "37994090", "38548205", "40771651", "42796093", "52363617"}
 
