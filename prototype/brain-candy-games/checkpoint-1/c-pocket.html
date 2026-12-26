@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · Pocket toy — S.O.F.T. (checkpoint 1)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:18px;background:#c41230;color:#fff;font:600 16px/1.35 Archivo,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:multiply}
+.bg img{position:absolute;filter:grayscale(1) contrast(1.4)}
+.say{position:relative;font:400 22px 'IM Fell English';font-style:italic;text-align:center;max-width:30ch}
+.toy{position:relative;width:min(360px,92vw);padding:22px 22px 30px;background:linear-gradient(160deg,#ffc9db,#ff8fb5);border:4px solid #141210;border-radius:28px 28px 28px 90px;box-shadow:10px 12px 0 #141210}
+.brand{display:flex;justify-content:space-between;font:700 11px 'Space Mono';letter-spacing:.12em;text-transform:uppercase;color:#141210;margin-bottom:10px}
+.lcd{background:#a9b98c;border:4px solid #141210;border-radius:8px;padding:12px;color:#20281a;font-family:'Space Mono',monospace;box-shadow:inset 0 0 0 3px #8c9b70;min-height:190px;display:flex;flex-direction:column}
+.lcd .row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase}
+.lcd .w{flex:1;display:grid;place-items:center;text-align:center;font:700 30px/1.05 'Space Mono';letter-spacing:-.02em;text-transform:uppercase;padding:8px 0}
+.lcd .w.long{font-size:19px}
+.lcd .pips{display:flex;gap:4px}.lcd .pips i{flex:1;height:8px;background:#20281a22;border:1px solid #20281a55}.lcd .pips i.on{background:#20281a}
+.lcd .rule{margin-top:8px;font-size:12px;min-height:1.3em}
+.pad{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:22px;margin-top:22px}
+.small{display:flex;flex-direction:column;gap:10px}
+.small button{width:58px;height:34px;border-radius:18px;border:3px solid #141210;background:#3d3a44;color:#fff;font:700 10px 'Space Mono';text-transform:uppercase;cursor:pointer;transform:rotate(-20deg);box-shadow:0 4px 0 #141210}
+.big{justify-self:end;width:132px;height:132px;border-radius:50%;border:4px solid #141210;background:radial-gradient(circle at 38% 32%,#ffe98a,#ffd23f 55%,#d89b00);font:30px/1 Anton;color:#141210;cursor:pointer;box-shadow:0 9px 0 #141210;text-transform:uppercase}
+.big:active,.small button:active{transform:translateY(6px);box-shadow:0 2px 0 #141210}
+.small button:active{transform:rotate(-20deg) translateY(3px)}
+button:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.speaker{position:absolute;right:26px;bottom:16px;display:grid;grid-template-columns:repeat(4,6px);gap:5px;transform:rotate(-30deg)}
+.speaker i{width:6px;height:6px;border-radius:50%;background:#141210}
+.hint{font:700 12px 'Space Mono';text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.tag{position:fixed;bottom:10px;right:12px;font:700 11px 'Space Mono';color:#fff8}
+@media (min-width:900px){body{flex-direction:row;gap:60px}.say{font-size:34px;text-align:left;max-width:16ch}.toy{width:400px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="bg" aria-hidden="true"><img src="cut/own-lz-121-01.webp" style="left:-4%;top:8%;width:46%"><img src="cut/own-lz-194-02.webp" style="right:-2%;bottom:6%;width:34%"></div>
+<p class="say">Make the word stop hurting.<br><span class="hint" style="font-style:normal">Press SOFTEN. Get to floor 6.</span></p>
+<div class="toy">
+ <div class="brand"><span>S.O.F.T.</span><span>Pocket euphemiser</span></div>
+ <div class="lcd" role="status">
+  <div class="row"><span id="fl">FL 4/6</span><span id="sy">SYL 03</span></div>
+  <div class="w" id="w">downsized</div>
+  <div class="pips" id="pips"></div>
+  <div class="rule" id="rule">&gt; GO LATIN</div>
+ </div>
+ <div class="pad">
+  <div class="small"><button onclick="ride(-1)" aria-label="Down a floor">Harden</button><button onclick="location.search='?floor=0'" aria-label="Reset">Reset</button></div>
+  <button class="big" onclick="ride(1)" aria-label="Soften: up a floor">Soften</button>
+ </div>
+ <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<span class="tag">Direction C · Pocket toy · checkpoint 1</span>
+<script src="soft.js"></script>
+<script>
+const P=document.getElementById('pips');CHAIN.forEach(()=>P.appendChild(document.createElement('i')));
+function render(f){const c=CHAIN[f],w=document.getElementById('w');
+ w.textContent=c.t;w.classList.toggle('long',c.t.length>14);
+ document.getElementById('fl').textContent=`FL ${f+1}/${CHAIN.length}`;
+ document.getElementById('sy').textContent='SYL '+String(syl(c.t)).padStart(2,'0');
+ P.querySelectorAll('i').forEach((p,i)=>p.classList.toggle('on',i<=f));
+ document.getElementById('rule').textContent=c.r?'> '+RULES[c.r].replace('.','').toUpperCase():'> PLAIN WORD. STILL HURTS.';}
+</script></body></html>
