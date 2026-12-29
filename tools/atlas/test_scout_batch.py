@@ -87,7 +87,7 @@ class ScoutBatchTests(unittest.TestCase):
         self.assertEqual(svg["license_spdx"], "MIT")
         self.assertTrue(svg["license_verified"])
         self.assertEqual(svg["cosmos_status"], "not_applicable_code_reference")
-        self.assertIn("No network request appears", svg["static_review_note"])
+        self.assertIn("no network request appears", svg["static_review_note"])
 
     def test_experiment_uses_only_kept_owner_cutouts(self):
         by_file = {r["file"]: r for r in self.manifest}
