@@ -75,11 +75,19 @@ class ScoutBatchTests(unittest.TestCase):
         self.assertGreaterEqual(len(code), 10)
         for record in code:
             self.assertEqual(record["execution_status"], "not executed")
-            self.assertEqual(record["cosmos_status"], "pending Cosmos save")
+            if record.get("cosmos_status") == "pending Cosmos save":
+                self.assertIsNone(record.get("cosmos_element_url"))
+            else:
+                self.assertEqual(record["cosmos_status"], "not_applicable_code_reference")
         halftone = next(r for r in code if r["url"] == "https://github.com/artzdesignmo/halftone-mo")
         self.assertEqual(halftone["license_spdx"], "MIT")
         self.assertTrue(halftone["license_verified"])
         self.assertIn("Do not run the full app", halftone["static_review_note"])
+        svg = next(r for r in code if r["url"] == "https://github.com/evestera/svg-halftone")
+        self.assertEqual(svg["license_spdx"], "MIT")
+        self.assertTrue(svg["license_verified"])
+        self.assertEqual(svg["cosmos_status"], "not_applicable_code_reference")
+        self.assertIn("No network request appears", svg["static_review_note"])
 
     def test_experiment_uses_only_kept_owner_cutouts(self):
         by_file = {r["file"]: r for r in self.manifest}
