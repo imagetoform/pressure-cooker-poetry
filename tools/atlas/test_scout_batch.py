@@ -9,9 +9,10 @@ DISCOVERIES = ROOT / "library" / "atlas" / "discoveries.json"
 MANIFEST = ROOT / "library" / "cutouts" / "manifest.json"
 CATALOG = ROOT / "library" / "catalog.json"
 EXPERIMENT = ROOT / "docs" / "experiments" / "pressure-print-study-01" / "index.html"
-EXPECTED_PUBLIC_ITEMS = {"PCP-029", "PCP-030", "PCP-031", "PCP-032", "PCP-033", "PCP-038", "PCP-039", "PCP-040", "PCP-041", "PCP-042", "PCP-043", "PCP-044", "PCP-045"}
+EXPECTED_PUBLIC_ITEMS = {"PCP-029", "PCP-030", "PCP-031", "PCP-032", "PCP-033", "PCP-038", "PCP-039", "PCP-040", "PCP-041", "PCP-042", "PCP-043", "PCP-044", "PCP-045", "PCP-046", "PCP-047", "PCP-048"}
 EXPECTED_ASSETS = {"own-lz-076-00", "own-lz-193-01", "own-lz-210-00", "own-lz-258-00"}
-EXPECTED_ARENA_BLOCKS = {"13731812", "16683342", "18581763", "1947831", "29700793", "37994090", "38548205", "40771651", "42796093", "52363617"}
+EXPECTED_ARENA_BLOCKS = {"10441322", "13731812", "13838358", "16561788", "16683342", "18581763", "1947831", "21927450", "25546194", "29700793", "3033469", "30475905", "32743495", "35588796", "35631966", "36811232", "37994090", "38548205", "40771651", "42796093", "44152688", "44536321", "44991129", "49266114", "51664611", "5187323", "52363617", "5485461", "5680962", "5806574", "5845613", "6049712", "6529316"}
+EXPECTED_PCP_DESIGN_BLOCKS = {"10441322", "13731812", "13838358", "16561788", "18581763", "1947831", "21927450", "25546194", "3033469", "30475905", "32743495", "35588796", "35631966", "36811232", "44152688", "44536321", "44991129", "49266114", "51664611", "5187323", "52363617", "5485461", "5680962", "5806574", "5845613", "6049712", "6529316", "40771651"}
 
 class ImageParser(HTMLParser):
     def __init__(self):
@@ -70,9 +71,21 @@ class ScoutBatchTests(unittest.TestCase):
             self.assertEqual(record["cosmos_status"], "pending Cosmos save")
             self.assertIsNone(record["cosmos_element_url"])
 
+    def test_owner_pcp_design_channel_is_complete_and_owner_connected(self):
+        pcp = {r["block_id"]: r for r in self.discoveries if r.get("source_id") == "arena-pcp-design" and r.get("block_id")}
+        self.assertEqual(set(pcp), EXPECTED_PCP_DESIGN_BLOCKS)
+        for block_id, record in pcp.items():
+            self.assertEqual(record["item_id"], f"ARENA-{block_id}")
+            self.assertEqual(record["owner_connected_by"], "Brandon Rhodes")
+            self.assertTrue(record["owner_connected_at"])
+            self.assertEqual(record["cosmos_status"], "pending Cosmos save")
+            self.assertIsNone(record["cosmos_element_url"])
+            self.assertTrue(record["creator"])
+            self.assertTrue(record["rights_note"])
+
     def test_code_references_are_not_executed(self):
         code = [r for r in self.discoveries if r.get("kind") == "code-repository"]
-        self.assertGreaterEqual(len(code), 10)
+        self.assertGreaterEqual(len(code), 12)
         for record in code:
             self.assertEqual(record["execution_status"], "not executed")
             if record.get("cosmos_status") == "pending Cosmos save":
@@ -88,6 +101,11 @@ class ScoutBatchTests(unittest.TestCase):
         self.assertTrue(svg["license_verified"])
         self.assertEqual(svg["cosmos_status"], "not_applicable_code_reference")
         self.assertIn("no network request appears", svg["static_review_note"])
+        opentype = next(r for r in code if r["url"] == "https://github.com/opentypejs/opentype.js")
+        self.assertEqual(opentype["license_spdx"], "MIT")
+        self.assertTrue(opentype["license_verified"])
+        self.assertEqual(opentype["execution_status"], "not executed")
+        self.assertIn("Font.getPath", opentype["description"])
 
     def test_experiment_uses_only_kept_owner_cutouts(self):
         by_file = {r["file"]: r for r in self.manifest}
