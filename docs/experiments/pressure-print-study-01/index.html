@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A source-first PCP cutout composition study using four owner-selected images.">
+  <title>PCP / Pressure Print Study 01</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #eee8d8;
+      --ink: #171715;
+      --red: #b82c27;
+      --muted: #5c594f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, Arial, sans-serif;
+    }
+    main {
+      width: min(100% - 36px, 1240px);
+      margin: 0 auto;
+      padding: clamp(22px, 4vw, 58px) 0 42px;
+    }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ink);
+      color: var(--red);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr);
+      gap: clamp(20px, 4vw, 56px);
+      align-items: end;
+      padding: clamp(24px, 5vw, 64px) 0 34px;
+    }
+    h1 {
+      max-width: 9ch;
+      margin: 0;
+      font-size: clamp(3.6rem, 10vw, 8.8rem);
+      font-weight: 950;
+      letter-spacing: -.085em;
+      line-height: .79;
+      text-transform: uppercase;
+    }
+    .dek {
+      max-width: 27ch;
+      margin: 0 0 .25rem;
+      font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+      font-weight: 650;
+      line-height: 1.2;
+    }
+    .spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+      gap: clamp(18px, 3vw, 38px);
+      align-items: start;
+    }
+    figure { min-width: 0; margin: 0; }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 620px;
+      object-fit: contain;
+      object-position: center;
+      filter: contrast(1.04);
+      mix-blend-mode: multiply;
+    }
+    .robot img { max-height: 650px; }
+    .right-rail {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(14px, 2vw, 24px);
+      align-items: start;
+    }
+    .sign { grid-column: 1 / -1; }
+    .sign img { max-height: 300px; }
+    .moon img { max-height: 390px; }
+    .poster img { max-height: 430px; }
+    figcaption {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--ink);
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.4;
+    }
+    figcaption strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+      font-size: .7rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+    .poster-row {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(220px, 1.2fr);
+      gap: clamp(18px, 3vw, 38px);
+      align-items: center;
+      margin-top: clamp(30px, 5vw, 64px);
+      padding-top: 22px;
+      border-top: 2px solid var(--ink);
+    }
+    .poster-row p {
+      max-width: 36ch;
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.7rem);
+      font-weight: 850;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 38px;
+      padding-top: 12px;
+      border-top: 1px solid var(--ink);
+      color: var(--muted);
+      font-size: .72rem;
+    }
+    @media (max-width: 760px) {
+      header, .spread, .poster-row { grid-template-columns: 1fr; }
+      .right-rail { grid-template-columns: 1fr 1fr; }
+      .robot img { max-height: 520px; }
+    }
+    @media (max-width: 440px) {
+      .right-rail { grid-template-columns: 1fr; }
+      h1 { max-width: 8ch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topline">
+      <span>PCP / Source-first study 01</span>
+      <span>Futurism × Cyberpunk × Swiss</span>
+    </div>
+    <header>
+      <h1>Who gets to look?</h1>
+      <p class="dek">The machine watches back. The sign asks what counts as a window. Four real owner-selected cutouts carry the argument.</p>
+    </header>
+    <section class="spread" aria-label="Source-led cutout composition">
+      <figure class="robot">
+        <img src="../../../library/cutouts/owner/loose-2026-11-23/own-lz-076-00.webp" alt="Vintage robot head with an exposed brain, printed halftone shading and turquoise metalwork" loading="lazy">
+        <figcaption>
+          <strong>Futurism · own-lz-076-00</strong>
+          Owner-selected; kept in the manifest. Creator and publication rights are not independently verified.
+          <a href="https://www.pinterest.com/pin/1019080221975653249/" target="_blank" rel="noopener noreferrer">Original Pinterest pin</a>
+        </figcaption>
+      </figure>
+      <div class="right-rail">
+        <figure class="sign">
+          <img src="../../../library/cutouts/owner/loose-2026-11-23/own-lz-210-00.webp" alt="Hand-lettered message on an old television screen: Is this your only window to the world?" loading="lazy">
+          <figcaption>
+            <strong>Swiss · own-lz-210-00</strong>
+            Owner-selected; kept in the manifest. Creator and publication rights are not independently verified.
+            <a href="https://www.pinterest.com/pin/1019080221975652975/" target="_blank" rel="noopener noreferrer">Original Pinterest pin</a>
+          </figcaption>
+        </figure>
+        <figure class="moon">
+          <img src="../../../library/cutouts/owner/loose-2026-11-23/own-lz-193-01.webp" alt="A figure reaches a hammer toward a full moon surrounded by stars and radiating lines" loading="lazy">
+          <figcaption>
+            <strong>Cyberpunk · own-lz-193-01</strong>
+            The manifest label mentions Victor Vasarely; creator attribution is not independently verified.
+            <a href="https://www.pinterest.com/pin/1019080221975653013/" target="_blank" rel="noopener noreferrer">Original Pinterest pin</a>
+          </figcaption>
+        </figure>
+        <figure class="poster">
+          <img src="../../../library/cutouts/owner/loose-2026-11-23/own-lz-258-00.webp" alt="Monochrome architectural typography poster with oversized cropped lettering and narrow columns of type" loading="lazy">
+          <figcaption>
+            <strong>Swiss · own-lz-258-00</strong>
+            Owner-selected; kept in the manifest. Creator and publication rights are not independently verified.
+            <a href="https://www.pinterest.com/pin/1019080221975616280/" target="_blank" rel="noopener noreferrer">Original Pinterest pin</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="poster-row" aria-label="Study note">
+      <p>Not a moodboard. A visual argument.</p>
+      <p class="dek">Research-only composition. It uses catalogued cutouts, type, flat ink and placement. No drawn collage props, remote assets, external code or production routes.</p>
+    </section>
+    <footer>
+      <span>All four source records remain owner-selected and kept.</span>
+      <span>Research preview only · not part of the site build.</span>
+    </footer>
+  </main>
+</body>
+</html>
